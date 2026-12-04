@@ -7,10 +7,6 @@
 :Event: 秘書・パーソナルエージェント活用事例LT会
 :Presented: 2026/12/04 nikkie
 
-.. 自己紹介？
-    Museも使っています
-    Devin Bots（脚注か） `Devin Ambassador <https://x.com/ftnext/status/2069459222040105357>`__
-
 こんにちは！「にっきー」といいます
 ============================================================
 
@@ -72,10 +68,10 @@ dots、やるじゃん（助けられた事例）
 1️⃣技術的な質問を重ねる日々
 ============================================================
 
-* 普段ChatGPT（ChatやWork）にしている質問を、代わりにdotに送り始める
+* 普段ChatGPT（ChatやWork [#chatgpt-work-github]_）にしている質問を、代わりにdotに送り始める
 * 私の技術的な興味（*好み*）を `メモリ <https://learn.chatgpt.com/ja-JP/docs/dots/tasks-and-memory#%E6%B0%B8%E7%B6%9A%E3%83%A1%E3%83%A2%E3%83%AA>`__ に保存させようという狙い
 
-.. WorkはGitHubのURLを指定するとcloneしてソースコードを見てくれるっぽい
+.. [#chatgpt-work-github] WorkはGitHubのURLを指定するとcloneしてソースコードを見てくれるようです
 
 **PDF** を作らせよう！
 ---------------------------------------------------
@@ -101,17 +97,26 @@ dotに作ってもらった予習PDF
 ChatGPT Space
 ---------------------------------------------------
 
-* 「*ChatGPT 内のページ、アップロードしたファイル、その他の成果物をまとめて管理する場所*」（`ChatGPT Space 入門 <https://help.openai.com/ja-jp/articles/20001549-getting-started-with-space-in-chatgpt>`__）
+* 「*ChatGPT 内のページ、アップロードしたファイル、その他の成果物をまとめて管理する場所*」（`ChatGPT Space 入門 <https://help.openai.com/ja-jp/articles/20001549-getting-started-with-space-in-chatgpt>`__） [#openai-help-than-docs-tips]_
 * スペース：コンテンツをまとめる地
-* *ページ* はコンテンツの一種。Notionをイメージください
+* *ページ* はコンテンツの一種。Notionをイメージください [#page-dot-mention]_
 
-.. ページからメンションもできます
+.. [#page-dot-mention] ページからあなたのdot（やChatGPT）をメンションもできます
+
+.. [#openai-help-than-docs-tips] ヘルプページの方がドキュメントより情報量多い感覚です
 
 2️⃣メルマガ積ん読問題
 ============================================================
 
-* 毎週届くPython関連メルマガ、しかし読み切れない（ためがち...）
-* dotに要約してもらおう！さらに、ナレッジベースのCosenseを耕してもらおう
+* 毎週届くPython関連メルマガ
+* しかし読み切れない（ためがち...）
+
+dotに要約してもらおう！
+---------------------------------------------------
+
+.. image:: ../_static/aidd-personal-ai-lt/dot-summary.png
+
+さらに、ナレッジベースのCosenseを耕してもらおう
 
 dotsが扱えるマシン
 ---------------------------------------------------
@@ -128,18 +133,18 @@ dotsが扱えるマシン
 
 .. [#markitdown-fail-over] markitdownでエラーのときは、dotが自身のブラウザを使っています
 
-Cosense読み書きenvironment
+Cosense読み書き **environment**
 ---------------------------------------------------
 
-* `Codex cloudのenvironment <https://learn.chatgpt.com/ja-JP/docs/environments/cloud-environments>`__ を作成
+* `Codex cloudのenvironment <https://learn.chatgpt.com/ja-JP/docs/environments/cloud-environments>`__ を作成 [#codex-environment-blog]_
 * `Cosense CLI <https://github.com/helpfeel/cosense-cli>`__ をセットアップ
 * dotにはCosenseへの読み書きではこのenvironmentを使うように指示
 
-.. https://nikkie-ftnext.hatenablog.com/entry/openai-devday-2026-codex-cloud-publish-example-cosense-cli
+.. [#codex-environment-blog] 拙ブログ `dotに渡すべく、Cosense CLIが入ったCodex cloud環境を作る <https://nikkie-ftnext.hatenablog.com/entry/openai-devday-2026-codex-cloud-publish-example-cosense-cli>`__ [#codex-cloud-env-update]_
 
-.. （デフォルトの環境対応した）
+.. [#codex-cloud-env-update] `GitHubリポジトリに紐付けないデフォルトの環境にも対応しました <https://x.com/ftnext/status/2120311491182440555>`__
 
-dotでメルマガ記事を自動要約
+dotがメルマガ記事を **自動要約**
 ---------------------------------------------------
 
 * Gmailへのメルマガ到着がトリガー
@@ -153,9 +158,9 @@ dotでメルマガ記事を自動要約
 まとめ：技術的な興味深掘りの相棒、dots
 ============================================================
 
-* 技術的な質問から始め、好みを覚えさせた。いい感じのサジェスト
-* 勉強会予習資料（自動で作ってくれるととても嬉しいね）
-* environmentを設定してナレッジベースを耕してもらう
+* 技術的な質問から始め、 **好み** を覚えさせた。いい感じのサジェスト
+* 勉強会予習 **PDF** （自動で作ってくれるととても嬉しいね）
+* **environment** を設定（ナレッジベースを耕してもらう）
 
 DevDayの発表が **繋がって** います！
 ---------------------------------------------------
@@ -169,5 +174,21 @@ DevDayの発表が **繋がって** います！
 
 *dotsに目標を与えて始めましょう* （`dot の始め方`_ より）
 
-.. ヘルプページが情報量多い
-    ドキュメントよりも
+完全版：お前、誰よ
+============================================================
+
+* nikkie（にっきー）・`Codex Ambassador (Tokyo) <https://nikkie-ftnext.hatenablog.com/entry/announcement-one-of-codex-ambassadors-tokyo>`__・`Devin Ambassador <https://x.com/ftnext/status/2069459222040105357>`__
+* 機械学習エンジニア [#uzabase-message]_ ・`Speeda AI Agent <https://www.uzabase.com/jp/info/20250901/>`__ 開発（`A2A <https://jp.ub-speeda.com/news/20260319/>`__・`MCP <https://jp.ub-speeda.com/news/20260701/>`__・`Slackbot <https://jp.ub-speeda.com/news/20260910/>`__ 提供）
+
+.. image:: ../_static/uzabase-white-logo.png
+
+.. [#uzabase-message] お詫び申し上げます。`【第二報】NewsPicksのお客様の個人情報漏洩の可能性に関するお詫びとお知らせ <https://corp.newspicks.com/info/20261009>`__
+
+パーソナルAI
+--------------------------------------------------
+
+* dots（発表したとおり）
+* Museも触っています（例：映画館調べる）
+* Devin Bots（OSSメンテナサポート） [#devin-bots-blog]_
+
+.. [#devin-bots-blog] 拙ブログ `Devin Bots、手が回ってないOSSメンテナの私にめっちゃawesomeじゃん！！ <https://nikkie-ftnext.hatenablog.com/entry/devin-bots-first-impression-awesome-speech-recognition-comaintainer>`__
