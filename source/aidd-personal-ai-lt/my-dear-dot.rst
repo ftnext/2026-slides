@@ -14,13 +14,16 @@
 こんにちは！「にっきー」といいます
 ============================================================
 
-* `Codex Ambassador (Tokyo) <https://nikkie-ftnext.hatenablog.com/entry/announcement-one-of-codex-ambassadors-tokyo>`__
+* `Codex Ambassador (Tokyo) <https://nikkie-ftnext.hatenablog.com/entry/announcement-one-of-codex-ambassadors-tokyo>`__ （`12/7(月)イベント <https://x.com/nukonuko/status/2128404164019720363>`__ よろしくね🐈）
 * 機械学習エンジニア・Pythonをよく書きます
 
 .. image:: ../_static/uzabase-white-logo.png
 
-ChatGPT Plus以上の方？🙋
+ChatGPT **Plus以上** の方？🙋
 ============================================================
+
+* Plus: 月3000円プラン
+* https://chatgpt.com/ja-JP/plans/plus/
 
 dotsを試しましょう！！
 ---------------------------------------------------
@@ -42,7 +45,7 @@ dotsを試しましょう！！
 ============================================================
 
 * 「*dot に使ってほしいアプリのプラグインを接続*」
-* DevDay 2026直後、よく分からないまま **Gmail** や **Google Calendar** を接続
+* DevDay 2026直後、よく分からないまま `Gmail <https://chatgpt.com/plugins/gmail>`__ や `Google Drive <https://chatgpt.com/plugins/google-drive>`__ ・ `Google Calendar <https://chatgpt.com/plugins/google-calendar>`__ を接続
 
 dots、やるじゃん（助けられた事例）
 ---------------------------------------------------
@@ -70,21 +73,25 @@ dots、やるじゃん（助けられた事例）
 ============================================================
 
 * 普段ChatGPT（ChatやWork）にしている質問を、代わりにdotに送り始める
-* 私の技術的な興味を *メモリ* に保存させようという狙い
+* 私の技術的な興味（*好み*）を `メモリ <https://learn.chatgpt.com/ja-JP/docs/dots/tasks-and-memory#%E6%B0%B8%E7%B6%9A%E3%83%A1%E3%83%A2%E3%83%AA>`__ に保存させようという狙い
 
-.. WorkはGitHubnのURLを指定するとcloneしてソースコードを見てくれるっぽい
+.. WorkはGitHubのURLを指定するとcloneしてソースコードを見てくれるっぽい
 
 **PDF** を作らせよう！
 ---------------------------------------------------
 
 * チャットだとdotからの回答が読みづらい。また、流れていく
 * PDFで作らせてみたところ、私にはいい感じだった（後述の *スペース*）
-* 全部読んでません。拾い読みしています
+* 全部読んでません。 **拾い読み** しています
 
 勉強会予習資料
 ---------------------------------------------------
 
-TODO 予習資料の再現できるようにプロンプト聞く（この回を例に）
+    | 1ページ目は、移動中にスマホで3分で読める早見表にしてください。
+    | 2ページ目以降は、興味があるところだけ拾い読みします。
+    | 公式の講演概要と登壇者本人の公開資料を優先してください。
+
+全文 https://gist.github.com/ftnext/54bd6404d363763df145a1b6160502d1
 
 dotに作ってもらった予習PDF
 ---------------------------------------------------
@@ -98,7 +105,7 @@ ChatGPT Space
 * スペース：コンテンツをまとめる地
 * *ページ* はコンテンツの一種。Notionをイメージください
 
-.. ページからメンションもできます（12月になって機能もだいぶましになってきた）
+.. ページからメンションもできます
 
 2️⃣メルマガ積ん読問題
 ============================================================
@@ -109,31 +116,34 @@ ChatGPT Space
 dotsが扱えるマシン
 ---------------------------------------------------
 
-* dotsは専用のマシン（ブラウザ）を持つ
-* **ローカルPC** （例：このMac）もdotsに渡せる
+1. dotsは専用のマシン（ブラウザ）を持つ
+2. **ローカルPC** （例：このMac）もdotsに渡せる
+3. Codex cloud *environment*
 
 ローカルPCの設定例
 ---------------------------------------------------
 
-* メルマガから記事のURLをmarkitdownでテキスト化（dotのブラウザを使うときも）
-* CerebrasがサーブするQwenのChat Completions APIを叩いて要約（simonw/llm）
+* メルマガから記事のURLを `markitdown <https://github.com/microsoft/markitdown>`__ でテキスト化 [#markitdown-fail-over]_
+* CerebrasがサーブするQwen 3.8 27Bの `Chat Completions API <https://inference-docs.cerebras.ai/api-reference/chat-completions>`__ を叩いて要約（`simonw/llm <https://github.com/simonw/LLM>`__）
+
+.. [#markitdown-fail-over] markitdownでエラーのときは、dotが自身のブラウザを使っています
 
 Cosense読み書きenvironment
 ---------------------------------------------------
 
 * `Codex cloudのenvironment <https://learn.chatgpt.com/ja-JP/docs/environments/cloud-environments>`__ を作成
-* Cosense CLIをセットアップ
+* `Cosense CLI <https://github.com/helpfeel/cosense-cli>`__ をセットアップ
 * dotにはCosenseへの読み書きではこのenvironmentを使うように指示
 
 .. https://nikkie-ftnext.hatenablog.com/entry/openai-devday-2026-codex-cloud-publish-example-cosense-cli
 
 .. （デフォルトの環境対応した）
 
-dotでメルマガ自動要約
+dotでメルマガ記事を自動要約
 ---------------------------------------------------
 
 * Gmailへのメルマガ到着がトリガー
-* ローカルPC（このMac）でメルマガの本文を要約
+* ローカルPC（このMac）でメルマガ掲載記事を要約
 * 要約結果をCosenseに保存（Cosenseにあるページには追記）
 
 .. ローカルPCのskillを参照させてるんだっけ？
@@ -151,13 +161,13 @@ DevDayの発表が **繋がって** います！
 ---------------------------------------------------
 
 * dots
-* ChatGPT Space（PDFの作成、ページからのdots呼び出し）
+* ChatGPT Space（dotがPDFを作成・整理、ページにコメントしてdotで調査）
 * Codex cloud environment
 
 ご清聴ありがとうございました！
 --------------------------------------------------
 
-*dotsに目標を与えて始めましょう* （ドキュメントより）
+*dotsに目標を与えて始めましょう* （`dot の始め方`_ より）
 
 .. ヘルプページが情報量多い
     ドキュメントよりも
