@@ -1,3 +1,8 @@
+:ogp_title: 私にはOpenAIのdotsがいいみたい 〜技術的な興味深掘りの相棒として〜
+:ogp_event_name: aidd-personal-ai-lt
+:ogp_slide_name: my-dear-dot
+:ogp_description: 秘書・パーソナルエージェント活用事例LT会
+
 ============================================================
 私にはOpenAIのdotsがいいみたい
 ============================================================
