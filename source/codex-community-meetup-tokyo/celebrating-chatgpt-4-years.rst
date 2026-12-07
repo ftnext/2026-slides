@@ -22,19 +22,22 @@ ChatGPT、4歳おめでとう
     ウィジェットにできるの、最高です！！！！
     （hatch-petしていたらdotにもできたんですよ） https://t.co/sVhD74bwHB</p>&mdash; nikkie(にっきー) / にっP (@ftnext) <a href="https://x.com/ftnext/status/2111274313206878391?ref_src=twsrc%5Etfw">October 17, 2026</a></blockquote>
 
-私の使い方
+.. _学習パートナーとして: https://ftnext.github.io/2026-slides/aidd-personal-ai-lt/my-dear-dot.html
+
+dotの利用（`学習パートナーとして`_）
 ---------------------------------------------------
 
-.. raw:: html
+.. image:: ../_static/codex-community-meetup-tokyo/dot-pdfs.png
+    :width: 70%
 
-    <iframe width="800" height="480" src="https://ftnext.github.io/2026-slides/aidd-personal-ai-lt/my-dear-dot.html#/6"
-        title="私にはOpenAIのdotsがいいみたい 〜技術的な興味深掘りの相棒として〜"></iframe>
+.. image:: ../_static/codex-community-meetup-tokyo/dot-summary.png
+    :width: 70%
 
 ChatGPT歴史ふりかえり
 ============================================================
 
-* 2026/12（dotsなどなど）に至るまで
-* OpenAI **公式発表** を振り返りましょう
+* 2026/12（dotsなどなど）に至るまでOpenAI **公式発表** 中心に
+* この後「*各テーブルで、OpenAI との関わりについて話します*」（`Luma <https://luma.com/d6hm4v5l?tk=0PzH4B>`__ より）
 * **私の視点** で関連付けたり、流れを構成したりしています
 
 .. _ChatGPT が登場: https://openai.com/ja-JP/index/chatgpt/
@@ -49,14 +52,22 @@ ChatGPT歴史ふりかえり
     https://t.co/uWra8LKFMN</p>&mdash; Sam Altman (@sama) <a href="https://x.com/sama/status/1598038815599661056?ref_src=twsrc%5Etfw">November 30, 2022</a></blockquote>
     <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 
-無視できないと感じた（2023年初頭）
+無視できないと感じた（2023年初頭） [#2023-nikkie-chatgpt]_
 ------------------------------------------------------------
 
 * チャットで日英翻訳
 * 「慣れないJavaのこれ、慣れてるPythonだと？」
-* APIをチャットボットに組み込む
 
-.. 動画や資料でChatGPTのヤバさを遅ればせながら認識！ワクワクもんだぁ！ https://nikkie-ftnext.hatenablog.com/entry/awaken-chatgpt-is-awesome
+.. [#2023-nikkie-chatgpt] `動画や資料でChatGPTのヤバさを遅ればせながら認識！ワクワクもんだぁ！ <https://nikkie-ftnext.hatenablog.com/entry/awaken-chatgpt-is-awesome>`__
+
+APIをチャットボットに組み込む [#2026-gpt-live]_
+------------------------------------------------------------
+
+.. raw:: html
+
+    <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/DIL82INALDI?si=QHQr9anzdXYeBwfD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+.. [#2026-gpt-live] 進化して2026年現在は `GPT-Live <https://www.youtube.com/watch?v=iuVLXY4x9ic>`__ に至りました
 
 ヤバい、ヤバいよ、これ！
 ------------------------------------------------------------
@@ -70,7 +81,7 @@ Chat Completions API
 ================================================================================
 
 * 当時の呼称は `ChatGPT API <https://openai.com/ja-JP/index/introducing-chatgpt-and-whisper-apis/>`__
-* `POST /v1/chat/completions`
+* ``POST /v1/chat/completions``
 
 .. code-block:: json
 
@@ -137,7 +148,38 @@ ChatGPTが **外部の世界** に働きかけられる！
 
 `Function calling and other API updates <https://openai.com/index/function-calling-and-other-api-updates/>`__
 
-DevDay 2023にて **Parallel** function calling
+LLMから「function callしたい！」
+------------------------------------------------------------
+
+.. code-block:: json
+    :caption: functionsと一緒にmessageを送る
+
+    {"role": "user", "content": "What is the weather like in Boston?"}
+
+.. code-block:: json
+    :caption: function_call レスポンス
+
+    "function_call": {
+      "name": "get_current_weather",
+      "arguments": "{ \"location\": \"Boston, MA\"}"
+    }
+
+function callして、結果をLLMに戻す
+------------------------------------------------------------
+
+.. code-block:: json
+    :caption: 開発者が ``get_current_weather`` を実行
+
+    { "temperature": 22, "unit": "celsius", "description": "Sunny" }
+
+.. code-block:: json
+    :caption: 会話履歴を全部送る
+
+    {"role": "user", "content": "What is the weather like in Boston?"},
+    {"role": "assistant", "content": null, "function_call": {"name": "get_current_weather", "arguments": "{ \"location\": \"Boston, MA\"}"}},
+    {"role": "function", "name": "get_current_weather", "content": "{\"temperature\": "22", \"unit\": \"celsius\", \"description\": \"Sunny\"}"}
+
+**Parallel** function calling (DevDay 2023)
 ------------------------------------------------------------
 
 .. raw:: html
@@ -146,9 +188,12 @@ DevDay 2023にて **Parallel** function calling
 
 .. https://nikkie-ftnext.hatenablog.com/entry/getting-started-openai-gpt-parallel-function-calling
 
-.. TODO MCPに言及 tool use
-    （現在のエージェントを支える技術）
-    ツールをまとめるコード書くやつ
+Model Context Protocol (2024/11)
+------------------------------------------------------------
+
+* `Anthropicから提案 <https://www.anthropic.com/news/model-context-protocol>`__。 **tools** が席巻
+* 開発者の手元でtoolを実行する方法が **MCPサーバの呼び出しに統一** された
+* 現在は `Programmatic Tool Calling <https://developers.openai.com/ja-JP/api/docs/guides/tools-programmatic-tool-calling>`__ という選択肢も！（複数ツールを呼ぶ即席コード）
 
 .. GPT-4o https://nikkie-ftnext.hatenablog.com/entry/openai-spring-update-2024-audio-support-gpt4o-and-desktop-app
     https://openai.com/ja-JP/index/hello-gpt-4o/
@@ -160,11 +205,12 @@ DevDay 2023にて **Parallel** function calling
 
     回答を生成する前により多くの時間をかけて思考するように設計されたAIモデルの新シリーズ
 
-reasoning model
+活用方法の1つ：CoT不要に
 ------------------------------------------------------------
 
-* 「ステップバイステップで考えて」（zero-shot chain-of-thought）不要に
-* *test time scaling*
+* reasoning model以前は思考過程を含めて出力させると回答精度が上がった（Chain-of-Thought）
+* プロンプトテクニック「ステップバイステップで考えて」（zero-shot CoT）
+* これが不要になった：「`思考の連鎖を求めるプロンプトは避ける <https://developers.openai.com/ja-JP/api/docs/guides/reasoning-best-practices#%E3%83%AA%E3%83%BC%E3%82%BA%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AB%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%81%AE%E6%9B%B8%E3%81%8D%E6%96%B9>`__」
 
 .. _deep research のご紹介: https://openai.com/ja-JP/index/introducing-deep-research/
 
@@ -173,7 +219,7 @@ reasoning model
 
     推論を使用して大量のオンライン情報を統合し、複数ステップのタスクを完了するエージェント
 
-* 発表時はo3モデルがベース
+* 発表時はo3モデルがベース（ウェブ参照とデータ分析向けに最適化）
 * 他社からも乱立したが、調査能力に **圧倒的な信頼感** があった
 
 .. https://nikkie-ftnext.hatenablog.com/entry/chatgpt-deep-research-first-month-200-dollar-retrospective
@@ -204,12 +250,25 @@ Responses API (2025/03)
 
     print(response.output_text)
 
+会話継続の簡単さ
+------------------------------------------------------------
+
+.. code-block:: python
+
+    follow_up = client.responses.create(
+        model="gpt-6.2-astra",
+        previous_response_id=response.id,
+        input="そのニュースを日本語で3行にまとめて。",
+    )
+
+    print(follow_up.output_text)
+
 Codex CLI (2025/04)
 ------------------------------------------------------------
 
-* https://github.com/openai/codex
 * `OpenAI o3 と o4-mini が登場 <https://openai.com/ja-JP/index/introducing-o3-and-o4-mini/>`__ にて発表
-* オープンソースのハーネス実装例・Responses API利用例としても見ています
+* 「*どのようにツールを使用するかを論理的に思考*」
+* `オープンソース <https://github.com/openai/codex>`__ のハーネス実装例・Responses API利用例としても見ています
 
 まるで **シェル芸人** (2025/11の登壇)
 ------------------------------------------------------------
@@ -262,12 +321,12 @@ Agents API (2026/09)
 * reasoning model
 * GPT-5.4：コーディング能力 + コンピュータ操作能力
 
-よりよいツールを提供するOpenAI
+よりよい選択肢を提供するOpenAI
 ------------------------------------------------------------
 
 * モデルの進化（前スライド）
-* API：Responses / Agents
-* IMO dotsやChatGPT pluginsは便利な機能と同時に *サンプル作例* でもあるのでは（可能性を示している）
+* Responses API / Agents API (/ GPT-Live)
+* IMO dotsたちは便利な機能と同時に *サンプル作例* でもあるのでは（可能性を示している）
 
 .. https://nikkie-ftnext.hatenablog.com/entry/openai-devday-2023-agent-sooooooo-hot
 .. https://nikkie-ftnext.hatenablog.com/entry/openai-devday-2025-keynote-you-just-need-an-idea-era
@@ -275,6 +334,8 @@ Agents API (2026/09)
 ChatGPT、4歳おめでとう
 ================================================================================
 
-*You just need [an idea]* (DevDay 2025)
+*You just need [an idea]* (DevDay 2025) [#openai-science-blog]_
 
 Thank you for listening
+
+.. [#openai-science-blog] OpenAIは科学ブログを始めましたね https://openai.com/ja-JP/news/science/
