@@ -1,3 +1,9 @@
+:ogp_title: ChatGPT、4歳おめでとう
+:ogp_event_name: codex-community-meetup-tokyo
+:ogp_slide_name: celebrating-chatgpt-4-years
+:ogp_description: Codex Community Meetup: Tokyo (Celebrating 4 years since the launch of ChatGPT)
+:ogp_image_name: codex-community-meetup-tokyo
+
 ================================================================================
 ChatGPT、4歳おめでとう
 ================================================================================
