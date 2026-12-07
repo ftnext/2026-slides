@@ -2,6 +2,7 @@
 :ogp_event_name: aidd-personal-ai-lt
 :ogp_slide_name: my-dear-dot
 :ogp_description: 秘書・パーソナルエージェント活用事例LT会
+:ogp_image_name: aidd-personal-ai-lt
 
 ============================================================
 私にはOpenAIのdotsがいいみたい
