@@ -1,3 +1,8 @@
+:ogp_title: Agent Client Protocol 〜お気にのコーディングエージェントを連れて〜
+:ogp_event_name: aidd-devin-2nd
+:ogp_slide_name: agent-client-protocol
+:ogp_description: Devin 2nd Anniversary Meetup Japan
+:ogp_image_name: aidd-devin-2nd
 
 ================================================================================
 お気にのコーディングエージェントを連れて
