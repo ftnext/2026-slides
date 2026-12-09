@@ -11,8 +11,6 @@ Agent Client Protocol
 :Event: Devin 2nd Anniversary Meetup Japan
 :Presented: 2026/12/9 nikkie
 
-.. TODO Devin DesktopやDevin CLIの2026年の大きなアップデート伝えたい
-
 こんにちは！「にっきー」といいます
 ============================================================
 
@@ -21,7 +19,9 @@ Agent Client Protocol
 
 .. image:: ../_static/uzabase-white-logo.png
 
-Devin、おめでばーす！（SWE-2.1無料最高！）
+.. _SWE-2.1無料: https://x.com/dabit3/status/2128892268815724934
+
+Devin、おめでばーす！（`SWE-2.1無料`_ 最高！）
 ---------------------------------------------------
 
 .. raw:: html
@@ -49,7 +49,17 @@ Agent Client Protocol
 :Agent: コーディングエージェント
 :Client: エディタ
 
-.. 事例（IntelliJ、Cursor）
+.. revealjs-break::
+    :notitle:
+
+.. raw:: html
+
+    <blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true"><p lang="en" dir="ltr">Cursor is now available as an agent inside JetBrains IDEs through the Agent Client Protocol. 
+
+    Install it via the ACP Registry from the agent selector. No JetBrains AI subscription required. 
+
+    Big thanks to @cursor_ai for building the ACP ecosystem with us! Learn more: https://t.co/652OEw7W0U</p>&mdash; JetBrains (@jetbrains) <a href="https://x.com/jetbrains/status/2029224877203337277?ref_src=twsrc%5Etfw">March 4, 2026</a></blockquote>
+    <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 
 DevinのACP事例を2つ紹介
 ================================================================================
@@ -59,14 +69,36 @@ DevinのACP事例を2つ紹介
 
 **可能性** を感じていただければ！
 
-1️⃣ Devin CLI（ACPのAgentとして）
+1️⃣ Devin CLI
 ================================================================================
 
     ターミナルでローカルのコーディングエージェントを起動し、作業を Devin Cloud に引き継ぎ（`Devin CLI の紹介 <https://docs.devin.ai/ja/cli/introducing-devin-cli>`__）
 
+.. revealjs-break::
+    :notitle:
+
+.. raw:: html
+
+    <blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true"><p lang="en" dir="ltr">The terminal hasn’t changed much since the 1970s. What you do with it has.  
+
+    Introducing Devin for Terminal: everything we learned building Devin, now as a local agent, available right in your shell.
+
+    And when your work outgrows your laptop, hand it off to the cloud.</p>&mdash; Cognition (@cognition) <a href="https://x.com/cognition/status/2048821234281181302?ref_src=twsrc%5Etfw">April 27, 2026</a></blockquote>
+
+.. revealjs-break::
+    :notitle:
+
+.. raw:: html
+
+    <blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true"><p lang="en" dir="ltr">Introducing Devin Cloud in Terminal and devin ssh: two new ways to use Devin's computer.
+
+    Create, steer, and resume Devin Cloud sessions right in your CLI with /cloud.
+
+    And for the first time, SSH into Devin's dedicated VM, then /handoff the work back to your own device.</p>&mdash; Cognition (@cognition) <a href="https://x.com/cognition/status/2102104259219406886?ref_src=twsrc%5Etfw">September 21, 2026</a></blockquote>
+
 .. _devin acp: https://docs.devin.ai/ja/cli/reference/commands#devin-acp
 
-`devin acp`_
+`devin acp`_ （ACPのAgent）
 ---------------------------------------------------
 
     Devin を、stdio 経由で Agent Client Protocol (ACP) サーバーとして実行します。
@@ -99,12 +131,35 @@ ACPエディタの例：Zed
 * Zedを例にしましたが、お気にのエディタがACP対応であれば繋いでみてください！
 * Devin CLIとの接続を待つ `クライアントたち <https://agentclientprotocol.com/get-started/clients>`__
 
-2️⃣ Devin Desktop（ACPのClientとして）
+2️⃣ Devin Desktop
 ================================================================================
 
     自分のマシンで Devin を実行したり、クラウドにタスクを委任したり、Agent Client Protocol (ACP) 経由でサードパーティのエージェントを接続したりできます。（`Devin Desktop のご紹介 <https://docs.devin.ai/ja/desktop/introducing-devin-desktop>`__）
 
-.. WindsurfがDevin Desktopになったはず（2026年内に）
+.. revealjs-break::
+    :notitle:
+
+.. raw:: html
+
+    <blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true"><p lang="en" dir="ltr">Introducing Devin Desktop.
+
+    Manage fleets of local and cloud agents from one surface. Plan, delegate, review, and ship without leaving your editor.</p>&mdash; Cognition (@cognition) <a href="https://x.com/cognition/status/2061889596703551926?ref_src=twsrc%5Etfw">June 2, 2026</a></blockquote>
+
+.. revealjs-break::
+    :notitle:
+
+.. raw:: html
+
+    <blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true"><p lang="en" dir="ltr">Today we're introducing a refreshed Devin Desktop app, with an agent command center designed to be smoother and more polished than ever before. https://t.co/4SAMxsKOwG</p>&mdash; Cognition (@cognition) <a href="https://x.com/cognition/status/2113671026286682500?ref_src=twsrc%5Etfw">October 23, 2026</a></blockquote>
+
+.. revealjs-break::
+    :notitle:
+
+.. raw:: html
+
+    <blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true"><p lang="en" dir="ltr">Devin Desktop supports the Agent Client Protocol (ACP), and is now compatible with Codex, Claude Agent, OpenCode, and any other ACP-compatible agent.
+
+    This lets users manage multiple agents from one surface and share context between them. https://t.co/8Obq6CCYFM</p>&mdash; Devin Developers (@devindevelopers) <a href="https://x.com/devindevelopers/status/2061889086760145232?ref_src=twsrc%5Etfw">June 2, 2026</a></blockquote>
 
 .. _Agent Command Center: https://docs.devin.ai/ja/desktop/agent-command-center
 
