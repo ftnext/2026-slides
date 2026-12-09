@@ -38,10 +38,10 @@ Devin、おめでばーす！（`SWE-2.1無料`_ 最高！）
 Agent Client Protocol
 ---------------------------------------------------
 
-* Zedから提案されたプロトコル（2025/08 `Bring Your Own Agent to Zed — Featuring Gemini CLI <https://zed.dev/blog/bring-your-own-agent-to-zed>`__）
+* Zedから提案されたプロトコル（2025/08 `Bring Your Own Agent to Zed — Featuring Gemini CLI <https://zed.dev/blog/bring-your-own-agent-to-zed>`__） [#acp-inspired-lsp]_
 * ✅ お気にのエージェント × お気にのエディタ
 
-.. LSP (Language Server Protocol)
+.. [#acp-inspired-lsp] LSP (`Language Server Protocol <https://microsoft.github.io/language-server-protocol/>`__) を意識
 
 登場人物
 ---------------------------------------------------
@@ -67,7 +67,9 @@ DevinのACP事例を2つ紹介
 1. Agentとして
 2. Client（エディタ）として
 
-**可能性** を感じていただければ！
+**可能性** を感じていただければ！ [#awesome-devin-acp-support]_
+
+.. [#awesome-devin-acp-support] 春のMergeでACPサポートを見てめちゃめちゃテンション上がりました。世に出て嬉しいですし広めたいです
 
 1️⃣ Devin CLI
 ================================================================================
@@ -117,9 +119,9 @@ ACPエディタの例：Zed
 
 .. figure:: ../_static/aidd-devin-2nd/zed-acp-registry.png
 
-    :guilabel:`zed: acp registry` （`External Agentsのドキュメント <https://zed.dev/docs/ai/external-agents#registry>`__）
+    :guilabel:`zed: acp registry` （`External Agentsのドキュメント <https://zed.dev/docs/ai/external-agents#registry>`__） [#zed-acp-devin]_
 
-.. https://zed.dev/acp/agent/devin
+.. [#zed-acp-devin] https://zed.dev/acp/agent/devin
 
 .. revealjs-break::
 
@@ -183,24 +185,22 @@ Devin CLIのセッションもクラウドのセッションも **1箇所** で�
 ---------------------------------------------------
 
 * 私の環境では軒並みFailedとなった（後述）
-* **SWE-2.1に解決を依頼** して3/3解決
+* **SWE-2.1に解決を依頼** して3/3解決 [#nikkie-blog-devin-acp]_
 
-.. https://nikkie-ftnext.hatenablog.com/entry/devin-desktop-as-editor-in-agent-client-protocol-connection-examples
+.. [#nikkie-blog-devin-acp] `Devin DesktopはなんとDevin以外のコーディングエージェントも使えます！ 〜Codex、GitHub Copilot、Antigravityを例に〜 <https://nikkie-ftnext.hatenablog.com/entry/devin-desktop-as-editor-in-agent-client-protocol-connection-examples>`__
 
 お気にのエージェントたち！
 ---------------------------------------------------
 
 .. image:: ../_static/aidd-devin-2nd/desktop-acp-example.png
 
-.. （春のMergeでACPサポートを見て感動した）
-
-例：Codex CLIのACP接続
+例：Codex CLIのACP接続 [#zed-acp-codex-cli]_
 ---------------------------------------------------
 
 * Devin Desktopは `@agentclientprotocol/codex-acp <https://www.npmjs.com/package/@agentclientprotocol/codex-acp>`__ （アダプタ）を使っている
 * 私の環境は :file:`~/.npmrc` で ``min-release-age`` を指定していたため、Devin Desktop (3.16.16)が要求する2.13.0がインストールできなかった
 
-.. https://zed.dev/acp/agent/codex-cli
+.. [#zed-acp-codex-cli] https://zed.dev/acp/agent/codex-cli
 
 ACP接続時の設定
 ---------------------------------------------------
@@ -230,9 +230,9 @@ ACP Registry
 ================================================================================
 
 * Devin DesktopはACP対応エディタ
-* お気にのコーディングエージェントがACPサポートしていたら、Devin Desktopからも使えます！
+* お気にのコーディングエージェント [#acp-agents]_ がACPサポートしていたら、Devin Desktopからも使えます！
 
-.. https://agentclientprotocol.com/get-started/agents
+.. [#acp-agents] https://agentclientprotocol.com/get-started/agents
 
 🌯お気にのコーディングエージェントを連れて
 ================================================================================
@@ -244,11 +244,15 @@ ACP Registry
 さらに **自作** もできます
 ---------------------------------------------------
 
-* PythonはじめとしたACPの **SDK**
-* Devin Desktopに集めたが、ChatGPT Appから呼び出している自分（慣れとは怖いものですね）
+* PythonはじめとしたACPの **SDK** [#nikkie-blog-acp-sdk-quickstart]_
+* https://github.com/agentclientprotocol/python-sdk
 * 夢想：GPT-6.2 & SWE-2.1のOrchestrator（SDKで組めたり？）
+
+.. [#nikkie-blog-acp-sdk-quickstart] `Agent Client Protocol 素振りの記：Quickstart に沿って、Python で実装した Agent と Client を動かす <https://nikkie-ftnext.hatenablog.com/entry/agent-client-protocol-python-sdk-quickstart-echo-agent-and-zed-python-clients>`__
+
+.. Devin Desktopに集めたが、ChatGPT Appから呼び出している自分（慣れとは怖いものですね）
 
 ご清聴ありがとうございました！
 --------------------------------------------------
 
-Devin Bots・Devin Appsなどなど、Devinは大変熱いです！
+`Devin Bots <https://nikkie-ftnext.hatenablog.com/entry/devin-bots-first-impression-awesome-speech-recognition-comaintainer>`__ ・ `Devin Apps <https://nikkie-ftnext.hatenablog.com/entry/devin-apps-from-static-page-to-web-app-limited-sharing>`__ などなど、Devinは大変熱いです！
