@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>お気にのコーディングエージェントを連れて</title>
+    <link rel="stylesheet" type="text/css" href="../_static/revealjs/dist/reveal.css?v=d4488b42" />
+    <link rel="stylesheet" href="../_static/revealjs/dist/theme/black.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/revealjs/plugin/highlight/zenburn.css?v=83d5745d" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/common.css?v=e74015e6" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/experimental/ogp-card.css?v=bccb2b47" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-revealjs/css/footnotes.css?v=c46a0db2" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-new-tab-link.css?v=d87cb1ac" />
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ftnext">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ftnext.github.io/2026-slides/aidd-devin-2nd/agent-client-protocol.html">
+    <meta property="og:title" content="Agent Client Protocol 〜お気にのコーディングエージェントを連れて〜">
+    <meta property="og:description" content="Devin 2nd Anniversary Meetup Japan">
+    <meta property="og:image" content="https://ftnext.github.io/2026-slides/_static/ogps/aidd-devin-2nd.png">
+
+  </head><body>
+    <div class="reveal">
+        <div class="slides" role="main">
+            <section>
+<section>
+<h1 style="word-break: keep-all; overflow-wrap: break-word;">お気にのコーディングエージェントを連れて</h1>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">お気にのコーディングエージェントを連れて</h2>
+<p>Agent Client Protocol</p>
+<dl class="field-list simple">
+<dt class="field-odd">Event<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Devin 2nd Anniversary Meetup Japan</p>
+</dd>
+<dt class="field-even">Presented<span class="colon">:</span></dt>
+<dd class="field-even"><p>2026/12/9 nikkie</p>
+</dd>
+</dl>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">こんにちは！「にっきー」といいます</h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://x.com/ftnext/status/2069459222040105357" rel="noreferrer" target="_blank">Devin Ambassador</a></p></li>
+<li><p>機械学習エンジニア・Pythonをよく書きます</p></li>
+</ul>
+<img alt="../_images/uzabase-white-logo.png" src="../_images/uzabase-white-logo.png"/>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">Devin、おめでばーす！（<a class="reference external" href="https://x.com/dabit3/status/2128892268815724934" rel="noreferrer" target="_blank">SWE-2.1無料</a> 最高！）</h3>
+<iframe height="480" src="https://ftnext.github.io/2025-slides/aidd-devin-1st/windsurf-minus-tempo.html" title="SWE-1.5、速さは 魔性" width="800"></iframe></section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">お気に入り</h2>
+<ul class="simple">
+<li><p>気に入ったものを身につけたいですよね</p></li>
+<li><p>略して「お気に」。用例： <a class="reference external" href="https://youtu.be/w0FMKyTfeI0?si=KM8iRGbHG32_-m30&amp;t=570" rel="noreferrer" target="_blank">お気にのワンピがないから 今日は行けない</a></p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">Agent Client Protocol</h3>
+<ul class="simple">
+<li><p>Zedから提案されたプロトコル（2025/08 <a class="reference external" href="https://zed.dev/blog/bring-your-own-agent-to-zed" rel="noreferrer" target="_blank">Bring Your Own Agent to Zed — Featuring Gemini CLI</a>） <a class="footnote-reference brackets" href="#acp-inspired-lsp" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></li>
+<li><p>✅ お気にのエージェント × お気にのエディタ</p></li>
+</ul>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="acp-inspired-lsp" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id5" role="doc-backlink">1</a><span class="fn-bracket">]</span></span>
+<p>LSP (<a class="reference external" href="https://microsoft.github.io/language-server-protocol/" rel="noreferrer" target="_blank">Language Server Protocol</a>) を意識</p>
+</aside>
+</aside>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">登場人物</h3>
+<dl class="field-list simple">
+<dt class="field-odd">Agent<span class="colon">:</span></dt>
+<dd class="field-odd"><p>コーディングエージェント</p>
+</dd>
+<dt class="field-even">Client<span class="colon">:</span></dt>
+<dd class="field-even"><p>エディタ</p>
+</dd>
+</dl>
+</section>
+<section>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="en">Cursor is now available as an agent inside JetBrains IDEs through the Agent Client Protocol.
+
+Install it via the ACP Registry from the agent selector. No JetBrains AI subscription required.
+
+Big thanks to @cursor_ai for building the ACP ecosystem with us! Learn more: https://t.co/652OEw7W0U</p>— JetBrains (@jetbrains) <a href="https://x.com/jetbrains/status/2029224877203337277?ref_src=twsrc%5Etfw">March 4, 2026</a></blockquote>
+<script async="" charset="utf-8" src="https://platform.x.com/widgets.js"></script></section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">DevinのACP事例を2つ紹介</h2>
+<ol class="arabic simple">
+<li><p>Agentとして</p></li>
+<li><p>Client（エディタ）として</p></li>
+</ol>
+<p><strong>可能性</strong> を感じていただければ！ <a class="footnote-reference brackets" href="#awesome-devin-acp-support" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="awesome-devin-acp-support" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id7" role="doc-backlink">2</a><span class="fn-bracket">]</span></span>
+<p>春のMergeでACPサポートを見てめちゃめちゃテンション上がりました。世に出て嬉しいですし広めたいです</p>
+</aside>
+</aside>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">1️⃣ Devin CLI</h2>
+<blockquote>
+<div><p>ターミナルでローカルのコーディングエージェントを起動し、作業を Devin Cloud に引き継ぎ（<a class="reference external" href="https://docs.devin.ai/ja/cli/introducing-devin-cli" rel="noreferrer" target="_blank">Devin CLI の紹介</a>）</p>
+</div></blockquote>
+</section>
+<section>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="en">The terminal hasn’t changed much since the 1970s. What you do with it has.
+
+Introducing Devin for Terminal: everything we learned building Devin, now as a local agent, available right in your shell.
+
+And when your work outgrows your laptop, hand it off to the cloud.</p>— Cognition (@cognition) <a href="https://x.com/cognition/status/2048821234281181302?ref_src=twsrc%5Etfw">April 27, 2026</a></blockquote></section>
+<section>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="en">Introducing Devin Cloud in Terminal and devin ssh: two new ways to use Devin's computer.
+
+Create, steer, and resume Devin Cloud sessions right in your CLI with /cloud.
+
+And for the first time, SSH into Devin's dedicated VM, then /handoff the work back to your own device.</p>— Cognition (@cognition) <a href="https://x.com/cognition/status/2102104259219406886?ref_src=twsrc%5Etfw">September 21, 2026</a></blockquote></section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;"><a class="reference external" href="https://docs.devin.ai/ja/cli/reference/commands#devin-acp" rel="noreferrer" target="_blank">devin acp</a> （ACPのAgent）</h3>
+<blockquote>
+<div><p>Devin を、stdio 経由で Agent Client Protocol (ACP) サーバーとして実行します。</p>
+<p>このサブコマンドは、ACP 対応のエディタや IDE (Windsurf や Zed など) からサブプロセスとして呼び出されることを想定しています。</p>
+</div></blockquote>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">ACPエディタの例：Zed</h3>
+<ul class="simple">
+<li><p><em>The world's fastest IDE. Open source.</em></p></li>
+<li><p><a class="reference external" href="https://zed.dev/" rel="noreferrer" target="_blank">https://zed.dev/</a></p></li>
+<li><p>AtomやTree-sitterの開発元</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">例：ZedにDevin CLIをACP接続</h3>
+<figure class="align-default" id="id19">
+<img alt="../_images/zed-acp-registry.png" src="../_images/zed-acp-registry.png"/>
+<figcaption>
+<p><span class="caption-text"><span class="guilabel">zed: acp registry</span> （<a class="reference external" href="https://zed.dev/docs/ai/external-agents#registry" rel="noreferrer" target="_blank">External Agentsのドキュメント</a>） <a class="footnote-reference brackets" href="#zed-acp-devin" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></span></p>
+</figcaption>
+</figure>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="zed-acp-devin" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id8" role="doc-backlink">3</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://zed.dev/acp/agent/devin" rel="noreferrer" target="_blank">https://zed.dev/acp/agent/devin</a></p>
+</aside>
+</aside>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">例：ZedにDevin CLIをACP接続</h3>
+<img alt="../_images/devin-cli-in-zed.png" src="../_images/devin-cli-in-zed.png"/>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">🌯1️⃣ Devin CLI（ACPのAgentとして）</h2>
+<ul class="simple">
+<li><p>Zedを例にしましたが、お気にのエディタがACP対応であれば繋いでみてください！</p></li>
+<li><p>Devin CLIとの接続を待つ <a class="reference external" href="https://agentclientprotocol.com/get-started/clients" rel="noreferrer" target="_blank">クライアントたち</a></p></li>
+</ul>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">2️⃣ Devin Desktop</h2>
+<blockquote>
+<div><p>自分のマシンで Devin を実行したり、クラウドにタスクを委任したり、Agent Client Protocol (ACP) 経由でサードパーティのエージェントを接続したりできます。（<a class="reference external" href="https://docs.devin.ai/ja/desktop/introducing-devin-desktop" rel="noreferrer" target="_blank">Devin Desktop のご紹介</a>）</p>
+</div></blockquote>
+</section>
+<section>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="en">Introducing Devin Desktop.
+
+Manage fleets of local and cloud agents from one surface. Plan, delegate, review, and ship without leaving your editor.</p>— Cognition (@cognition) <a href="https://x.com/cognition/status/2061889596703551926?ref_src=twsrc%5Etfw">June 2, 2026</a></blockquote></section>
+<section>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="en">Today we're introducing a refreshed Devin Desktop app, with an agent command center designed to be smoother and more polished than ever before. https://t.co/4SAMxsKOwG</p>— Cognition (@cognition) <a href="https://x.com/cognition/status/2113671026286682500?ref_src=twsrc%5Etfw">October 23, 2026</a></blockquote></section>
+<section>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="en">Devin Desktop supports the Agent Client Protocol (ACP), and is now compatible with Codex, Claude Agent, OpenCode, and any other ACP-compatible agent.
+
+This lets users manage multiple agents from one surface and share context between them. https://t.co/8Obq6CCYFM</p>— Devin Developers (@devindevelopers) <a href="https://x.com/devindevelopers/status/2061889086760145232?ref_src=twsrc%5Etfw">June 2, 2026</a></blockquote></section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">Agent Command Center、超便利</h3>
+<img alt="「Agents view」をクリックして切り替え" src="../_images/switch-to-agents-view.png"/>
+<p>Devin CLIのセッションもクラウドのセッションも <strong>1箇所</strong> で見られます</p>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;"><a class="reference external" href="https://docs.devin.ai/ja/desktop/acp#enabling-custom-agents" rel="noreferrer" target="_blank">Devin DesktopでACPの設定</a></h3>
+<ul class="simple">
+<li><p>コマンドパレット（<kbd class="kbd docutils literal notranslate">Cmd</kbd>+<kbd class="kbd docutils literal notranslate">Shift</kbd>+<kbd class="kbd docutils literal notranslate">P</kbd> または <kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">Shift</kbd>+<kbd class="kbd docutils literal notranslate">P</kbd>）</p></li>
+<li><p><span class="guilabel">Open Devin User Settings</span> を選んでAgentsの欄へ</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">利用したいエージェントを <span class="guilabel">Enable</span></h3>
+<ul class="simple">
+<li><p>私の環境では軒並みFailedとなった（後述）</p></li>
+<li><p><strong>SWE-2.1に解決を依頼</strong> して3/3解決 <a class="footnote-reference brackets" href="#nikkie-blog-devin-acp" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a></p></li>
+</ul>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="nikkie-blog-devin-acp" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id11" role="doc-backlink">4</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://nikkie-ftnext.hatenablog.com/entry/devin-desktop-as-editor-in-agent-client-protocol-connection-examples" rel="noreferrer" target="_blank">Devin DesktopはなんとDevin以外のコーディングエージェントも使えます！ 〜Codex、GitHub Copilot、Antigravityを例に〜</a></p>
+</aside>
+</aside>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">お気にのエージェントたち！</h3>
+<img alt="../_images/desktop-acp-example.png" src="../_images/desktop-acp-example.png"/>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">例：Codex CLIのACP接続 <a class="footnote-reference brackets" href="#zed-acp-codex-cli" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a></h3>
+<ul class="simple">
+<li><p>Devin Desktopは <a class="reference external" href="https://www.npmjs.com/package/@agentclientprotocol/codex-acp" rel="noreferrer" target="_blank">@agentclientprotocol/codex-acp</a> （アダプタ）を使っている</p></li>
+<li><p>私の環境は <code class="file docutils literal notranslate"><span class="pre">~/.npmrc</span></code> で <code class="docutils literal notranslate"><span class="pre">min-release-age</span></code> を指定していたため、Devin Desktop (3.16.16)が要求する2.13.0がインストールできなかった</p></li>
+</ul>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="zed-acp-codex-cli" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id13" role="doc-backlink">5</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://zed.dev/acp/agent/codex-cli" rel="noreferrer" target="_blank">https://zed.dev/acp/agent/codex-cli</a></p>
+</aside>
+</aside>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">ACP接続時の設定</h3>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">~/Library/Application</span> <span class="pre">Support/Devin/User/settings.json</span></code></span></div>
+<pre><code class="json" data-noescape="" data-trim="">"devin.acp.agentEnv": {
+  "codex-acp": {
+    "npm_config_min_release_age": "2"
+  }
+}</code></pre>
+</div>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">⚠️Sign in with ChatGPTはACPとは別機能です</h3>
+<ul class="simple">
+<li><p>ChatGPTのサブスクで使っているCodex CLIをACPでDevin Desktopに持ち込んだ</p></li>
+<li><p>それとは別に、ChatGPTのサブスクをDevinに持ち込んでGPTモデルを使う（<a class="reference external" href="https://devin.ai/blog/sign-in-with-chatgpt" rel="noreferrer" target="_blank">Sign in with ChatGPT</a>）もあります</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">ACP Registry</h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://agentclientprotocol.com/get-started/registry" rel="noreferrer" target="_blank">https://agentclientprotocol.com/get-started/registry</a></p></li>
+<li><p>お気にのコーディングエージェントのサポート状況を確認し、Devin Desktop（やお気にのエディタ）でお試しください！</p></li>
+</ul>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">🌯2️⃣ Devin Desktop（ACPのClientとして）</h2>
+<ul class="simple">
+<li><p>Devin DesktopはACP対応エディタ</p></li>
+<li><p>お気にのコーディングエージェント <a class="footnote-reference brackets" href="#acp-agents" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a> がACPサポートしていたら、Devin Desktopからも使えます！</p></li>
+</ul>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="acp-agents" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id14" role="doc-backlink">6</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://agentclientprotocol.com/get-started/agents" rel="noreferrer" target="_blank">https://agentclientprotocol.com/get-started/agents</a></p>
+</aside>
+</aside>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">🌯お気にのコーディングエージェントを連れて</h2>
+<ul class="simple">
+<li><p>Devin CLIは、 <strong>A</strong> CPのAgent</p></li>
+<li><p>Devin Desktopは、A <strong>C</strong> PのClient</p></li>
+<li><p>Agent Client Protocolの可能性、少しでも感じていただけましたか？</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">さらに <strong>自作</strong> もできます</h3>
+<ul class="simple">
+<li><p>PythonはじめとしたACPの <strong>SDK</strong> <a class="footnote-reference brackets" href="#nikkie-blog-acp-sdk-quickstart" id="id17" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a></p></li>
+<li><p><a class="reference external" href="https://github.com/agentclientprotocol/python-sdk" rel="noreferrer" target="_blank">https://github.com/agentclientprotocol/python-sdk</a></p></li>
+<li><p>夢想：GPT-6.2 &amp; SWE-2.1のOrchestrator（SDKで組めたり？）</p></li>
+</ul>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="nikkie-blog-acp-sdk-quickstart" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id17" role="doc-backlink">7</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://nikkie-ftnext.hatenablog.com/entry/agent-client-protocol-python-sdk-quickstart-echo-agent-and-zed-python-clients" rel="noreferrer" target="_blank">Agent Client Protocol 素振りの記：Quickstart に沿って、Python で実装した Agent と Client を動かす</a></p>
+</aside>
+</aside>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">ご清聴ありがとうございました！</h3>
+<p><a class="reference external" href="https://nikkie-ftnext.hatenablog.com/entry/devin-bots-first-impression-awesome-speech-recognition-comaintainer" rel="noreferrer" target="_blank">Devin Bots</a> ・ <a class="reference external" href="https://nikkie-ftnext.hatenablog.com/entry/devin-apps-from-static-page-to-web-app-limited-sharing" rel="noreferrer" target="_blank">Devin Apps</a> などなど、Devinは大変熱いです！</p>
+</section>
+</section>
+
+        </div>
+    </div>
+    
+    <script src="../_static/revealjs/dist/reveal.js"></script>
+    
+    
+      <script src="../_static/revealjs/plugin/highlight/highlight.js"></script>
+      <script src="../_static/revealjs/plugin/notes/notes.js"></script>
+      <script src="../_static/revealjs/plugin/copycode/copycode.js"></script>
+      
+    
+    <script>
+        var revealjsConfig = new Object();
+        Object.assign(revealjsConfig, {"controls": true, "progress": true, "history": true, "center": true, "transition": "none", "slideNumber": "c/t", "scrollActivationWidth": null});
+        
+        
+        
+          revealjsConfig.plugins = [
+            RevealHighlight,RevealNotes,CopyCode,
+          ];
+        
+        // More info https://github.com/hakimel/reveal.js#configuration
+        Reveal.initialize(revealjsConfig);
+    </script>
+
+  </body>
+</html>

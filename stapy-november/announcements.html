@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>お知らせ2点</title>
+    <link rel="stylesheet" type="text/css" href="../_static/revealjs/dist/reveal.css?v=d4488b42" />
+    <link rel="stylesheet" href="../_static/revealjs/dist/theme/black.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/revealjs/plugin/highlight/zenburn.css?v=83d5745d" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/common.css?v=e74015e6" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/experimental/ogp-card.css?v=bccb2b47" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-revealjs/css/footnotes.css?v=c46a0db2" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-new-tab-link.css?v=d87cb1ac" />
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ftnext">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ftnext.github.io/2026-slides//.html">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://ftnext.github.io/2026-slides/_static/ogps/.png">
+
+  </head><body>
+    <div class="reveal">
+        <div class="slides" role="main">
+            <section>
+<section>
+<h1 style="word-break: keep-all; overflow-wrap: break-word;">お知らせ2点</h1>
+<p>セキュリティと12月のイベント</p>
+<dl class="field-list simple">
+<dt class="field-odd">Event<span class="colon">:</span></dt>
+<dd class="field-odd"><p>みんなのPython勉強会#124</p>
+</dd>
+<dt class="field-even">Presented<span class="colon">:</span></dt>
+<dd class="field-even"><p>2026/11/19 nikkie</p>
+</dd>
+</dl>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">PSFブログ</h2>
+<p><a class="reference external" href="https://pyfound.blogspot.com/2026/11/how-python-ecosystem-responded-to.html" rel="noreferrer" target="_blank">How the Python ecosystem responded to the eMudhra intermediate compromise</a></p>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="en">When the eMudhra Intermediate CA was compromised, the #Python ecosystem had to move fast.
+
+Within two days, fixes shipped for certifi, Python, pip, uv, sigstore, virtualenv, conda &amp; more, with PyPI and https://t.co/98hzBemAFp patched as well.
+
+Read how PSF #security staffing made the difference, and what’s next:
+https://t.co/F4ZEDL782C</p>— Python Software Foundation (@ThePSF) <a href="https://x.com/ThePSF/status/2118344256163037452?ref_src=twsrc%5Etfw">November 5, 2026</a></blockquote>
+<script async="" charset="utf-8" src="https://platform.x.com/widgets.js"></script></section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">📣Pythonのmicroバージョンを上げましょう</h2>
+<ul class="simple">
+<li><p>major.minor.micro</p></li>
+<li><p><a class="reference external" href="https://discuss.python.org/t/python-3-15-2-3-14-10-3-13-18-3-12-16-and-3-11-18-are-out/109678" rel="noreferrer" target="_blank">3.15.2, 3.14.10, 3.13.18, 3.12.16, 3.11.18</a> へ上げましょう</p></li>
+</ul>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">何が起きた？HTTP <strong>S</strong> （TLS）がピンチ！</h2>
+<ul class="simple">
+<li><p>eMudhraというインドの中間認証局</p></li>
+<li><p>管理する <strong>秘密鍵</strong> が、誰でも公開鍵から <strong>容易に復元</strong> できた</p></li>
+<li><p>誰でもなりすませる！</p></li>
+</ul>
+<p><a class="reference external" href="https://emudhra.we-have-a-problem.com/" rel="noreferrer" target="_blank">https://emudhra.we-have-a-problem.com/</a></p>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;"><strong>ルート証明書バンドル</strong> の更新🩹</h3>
+<ul class="simple">
+<li><p>サーバ証明書 - 中間証明書 - ルート証明書</p></li>
+<li><p>eMudhraの中間証明書の上位のルート証明書を無効化</p></li>
+<li><p>Pythonでは <strong>certifi</strong> が該当（2026.10.19）</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">Python 3.15.2等では</h3>
+<ul class="simple">
+<li><p>pip 26.2.2（certifi 2026.10.19を同梱）</p></li>
+<li><p>さらにeMudhraの中間証明書を <strong>Pythonがブロック</strong> （last resort＝最終手段）</p></li>
+</ul>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">先のブログを書いた <strong>Seth Larson</strong> さん</h2>
+<img alt="../_images/blog-seth.png" src="../_images/blog-seth.png"/>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">この冬 <strong>来日</strong> します！</h3>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="ja">PyCon mini Tokyo with PythonAsia conferenceの基調講演には、Seth Larson氏とMike Fiedler氏が登壇します。
+
+Seth氏は Python Software FoundationのSecurity Developer in Residenceとして、CPythonやPyPIをはじめとするさまざまなプロジェクトに関わり、Pythonエコシステム全体のセキュリティ向上に取り組んでいます。
+
+Mike氏は、30年以上にわたるソフトウェア・システム分野での経験を持ち、 Pythonコミュニティやオープンソースプロジェクトにも長く関わっています。 現在はPython Software FoundationのPyPI Safety and Security Engineerとして、 PyPIの安全性とセキュリティ向上に取り組んでいます。
+
+2026年12月12日（土）10:00～19:00
+会場提供：GMO インターネットグループ
+詳細・申し込み　https://t.co/ugP5EmJzUE
+
+Pythonエコシステムの安全を守るお二人のお話に、ぜひご注目ください!
+
+#pycontokyo_with_pao</p>— PyCon JP (@pyconjapan) <a href="https://x.com/pyconjapan/status/2118639641230508345?ref_src=twsrc%5Etfw">November 6, 2026</a></blockquote>
+<script async="" charset="utf-8" src="https://platform.x.com/widgets.js"></script></section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">PyCon mini Tokyo with PythonAsia conference</h2>
+<ul class="simple">
+<li><p>12/12(土)渋谷開催、参加費はランチ代相当🍱</p></li>
+<li><p>日本とアジアのコミュニティの交流を目的としたPythonカンファレンス</p></li>
+<li><p>日英2トラック、 <strong>スピーカーが超豪華</strong></p></li>
+</ul>
+</section>
+<section>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="ja">渋谷でPythonを学べます！
+PyCon mini Tokyo with PythonAsia conference の登壇者が出そろっています🐍
+
+基調講演は PSF の Seth Larson さん・Mike Fiedler さん。
+CPython コア開発者、scikit-learn の生みの親、Apache Airflow の PMC など、12名がトークします。
+
+登壇者一覧👉 https://t.co/48V6LxZOAa
+申込👉 https://t.co/ugP5EmJzUE
+#pycontokyo_with_pao</p>— PyCon JP (@pyconjapan) <a href="https://x.com/pyconjapan/status/2121805055431246231?ref_src=twsrc%5Etfw">November 15, 2026</a></blockquote>
+<script async="" charset="utf-8" src="https://platform.x.com/widgets.js"></script></section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">私向けタイムテーブル（うちのdotによる）</h3>
+<a class="reference internal image-reference" href="../_images/my-timetable.png"><img alt="../_images/my-timetable.png" src="../_images/my-timetable.png" style="width: 70%;"/>
+</a>
+<p><a class="reference external" href="https://mini-tokyo.pycon.jp/ja/#speakers" rel="noreferrer" target="_blank">https://mini-tokyo.pycon.jp/ja/#speakers</a></p>
+</section>
+<section>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="ja">ニュース「12/12開催「PyCon mini Tokyo with PythonAsia conference」お勧めのトークセッション」by @miki_mk___ , @tkoyama010 公開
+https://t.co/2hJBw21Eki</p>— gihyo.jp (@gihyojp) <a href="https://x.com/gihyojp/status/2118160590170423306?ref_src=twsrc%5Etfw">November 5, 2026</a></blockquote>
+<script async="" charset="utf-8" src="https://platform.x.com/widgets.js"></script></section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">イチオシ Donghee Na-san</h3>
+<ul class="simple">
+<li><p>CPython Core Developer</p></li>
+<li><p>Python Steering <strong>Councilメンバー</strong></p></li>
+<li><p>Python 3.14でfree-thread Pythonの改善</p></li>
+</ul>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">📣師走はPyCon mini Tokyo with PythonAsia conferenceに行こう！</h2>
+<p><a class="reference external" href="https://pyconjp.connpass.com/event/404336/" rel="noreferrer" target="_blank">https://pyconjp.connpass.com/event/404336/</a></p>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">まとめ：お知らせ2点</h2>
+<ul class="simple">
+<li><p>eMudhraの証明書事故への対応として、各自Python 3.15.2（など）に上げましょう</p></li>
+<li><p>12/12(土) 渋谷で開催のPyCon mini Tokyo with PythonAsia conferenceで会おうぜ！</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">ご清聴ありがとうございました</h3>
+</section>
+</section>
+
+        </div>
+    </div>
+    
+    <script src="../_static/revealjs/dist/reveal.js"></script>
+    
+    
+      <script src="../_static/revealjs/plugin/highlight/highlight.js"></script>
+      <script src="../_static/revealjs/plugin/notes/notes.js"></script>
+      <script src="../_static/revealjs/plugin/copycode/copycode.js"></script>
+      
+    
+    <script>
+        var revealjsConfig = new Object();
+        Object.assign(revealjsConfig, {"controls": true, "progress": true, "history": true, "center": true, "transition": "none", "slideNumber": "c/t", "scrollActivationWidth": null});
+        
+        
+        
+          revealjsConfig.plugins = [
+            RevealHighlight,RevealNotes,CopyCode,
+          ];
+        
+        // More info https://github.com/hakimel/reveal.js#configuration
+        Reveal.initialize(revealjsConfig);
+    </script>
+
+  </body>
+</html>

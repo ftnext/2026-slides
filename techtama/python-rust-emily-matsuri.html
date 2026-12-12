@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話</title>
+    <link rel="stylesheet" type="text/css" href="../_static/revealjs/dist/reveal.css?v=d4488b42" />
+    <link rel="stylesheet" href="../_static/revealjs/dist/theme/black.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/revealjs/plugin/highlight/zenburn.css?v=83d5745d" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/common.css?v=e74015e6" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/experimental/ogp-card.css?v=bccb2b47" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-revealjs/css/footnotes.css?v=c46a0db2" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-new-tab-link.css?v=d87cb1ac" />
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ftnext">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ftnext.github.io/2026-slides//.html">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://ftnext.github.io/2026-slides/_static/ogps/.png">
+
+  </head><body>
+    <div class="reveal">
+        <div class="slides" role="main">
+            <section>
+<section>
+<h1 style="word-break: keep-all; overflow-wrap: break-word;">アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話</h1>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話</h2>
+<dl class="field-list simple">
+<dt class="field-odd">Event<span class="colon">:</span></dt>
+<dd class="field-odd"><p>TechTAMA 2026 Conference</p>
+</dd>
+<dt class="field-even">Presented<span class="colon">:</span></dt>
+<dd class="field-even"><p>2026/12/13 nikkie（にっP）</p>
+</dd>
+</dl>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;"><strong>はいほー！</strong></h2>
+<ul class="simple">
+<li><p><em>怪文書</em> を聴きに来ていただき、ありがとうございます</p></li>
+<li><p><strong>PythonパッケージをRustで作る話</strong> です（技術的にはこれがすべて）</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">「趣味とエンジニアリングの思いがけない接点」</h3>
+<ul class="simple">
+<li><p>聖蹟桜ヶ丘は、アイドルマスター シャイニーカラーズの聖地（開催に深く感謝）</p></li>
+<li><p>nikkieはアイドルマスター <strong>ミリオンライブ！</strong> を主軸にプロデューサー業に勤しんでいます</p></li>
+<li><p>ブランド＝プログラミング言語みたいなもの（雑）</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">ミリオンライブ！</h3>
+<ul class="simple">
+<li><p>2013年GREEでスタート「<em>笑って、悩んで、女の子たちは、もっと輝く</em>」</p></li>
+<li><p>2017年〜 シアターデイズ（通称：ミリシタ。音ゲー）「劇場での日々」</p></li>
+<li><p>主演公演を展開中</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">作業用BGMにいかがでしょう？</h3>
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/UfF610FGdDk?si=cXgiJNEN9AHlTnnD" title="YouTube video player" width="560"></iframe></section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">担当：エミリー スチュアートさん</h2>
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/tOoSj9NGkes?si=t_Ojcwee103Xp8Yi" title="YouTube video player" width="560"></iframe></section>
+<section>
+<iframe height="480" src="https://ftnext.github.io/2026-slides/engineers-anime/my-dear-emily-chang.html#/3" title="私の担当、エミリー スチュアートさん" width="800"></iframe></section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">捧げたPythonパッケージemi-re</h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://pypi.org/project/emi-re/" rel="noreferrer" target="_blank">https://pypi.org/project/emi-re/</a></p></li>
+<li><p>これまでに出会った印象深い <strong>正規表現</strong> を集めたPythonライブラリ</p></li>
+<li><p>エミリーさんの <strong>帳面</strong> をリスペクト</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">例：markdownからJSONを抜き出し</h3>
+<pre data-id="markdownjson"><code class="pycon" data-noescape="" data-trim="">&gt;&gt;&gt; import emire
+&gt;&gt;&gt; emire.extract_json('''```json
+... {
+...   "foo": "bar"
+... }
+... ```''')
+'{\n  "foo": "bar"\n}'</code></pre>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">2026年9月 <strong>主演公演</strong></h3>
+<ul class="simple">
+<li><p>織々の花だより</p></li>
+</ul>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">徳川まつりさんと <strong>ツイン</strong> 主演公演</h2>
+<ul class="simple">
+<li><p>夢咲くワンダーミラージュ</p></li>
+<li><p>わんだほー！まつり姫の☆プリンセスフェスタなのです♪</p></li>
+</ul>
+</section>
+<section>
+<iframe height="480" src="https://ftnext.github.io/2026-slides/engineers-anime/princess-matsuri-san.html#/2/1" title="徳川まつりさん" width="800"></iframe></section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">2人はユニット活動実績あり</h3>
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/K8VduNfgB1Y?si=jOnrfxr1DJV0fs9N" title="YouTube video player" width="560"></iframe></section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">maturin</h3>
+<ul class="simple">
+<li><p>Rustで書いたプログラムをPythonパッケージにできる（ビルドバックエンドの1つ）</p></li>
+<li><p>徳川まつりさんは（ある1人から） <em>まつりん</em> と呼ばれています</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;"><strong>私のパッケージもツイン主演公演！</strong></h3>
+<ul class="simple">
+<li><p>emi-re（エミリー）をRustで書き直し</p></li>
+<li><p>maturin（まつりん）でPythonパッケージ化</p></li>
+</ul>
+<p>※こことりわけ怪文書です</p>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">目次：アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話</h2>
+<ol class="arabic simple">
+<li><p>RustでPythonパッケージを書く仕組み</p></li>
+<li><p>Rustの気づき</p></li>
+<li><p>コーディングエージェント</p></li>
+</ol>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">1️⃣RustでPythonパッケージを書く仕組み</h2>
+<ul class="simple">
+<li><p>maturin（IMO：徳川まつりさん）</p></li>
+<li><p>PyO3（後ほど登場）</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">バイナリはPythonパッケージにできる</h3>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">src/main.rs</span></code></span></div>
+<pre><code class="rust" data-noescape="" data-trim="">fn main() {
+    println!("Call your main application code here");
+}</code></pre>
+</div>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">pyproject.toml</span></code></span></div>
+<pre><code class="toml" data-noescape="" data-trim="">[build-system]
+requires = ["maturin&gt;=1.8,&lt;2.0"]
+build-backend = "maturin"
+
+[tool.maturin]
+bindings = "bin"</code></pre>
+</div>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">ただし <strong>環境ごとのビルド</strong> が必要</h3>
+<ul class="simple">
+<li><p>GitHub Actions（Ubuntu環境）で <code class="docutils literal notranslate"><span class="pre">maturin</span> <span class="pre">build</span></code> してPyPIに上げたら、macOSでは実行できず</p></li>
+</ul>
+<pre data-id="id11"><code class="console" data-noescape="" data-trim="">% uvx --from sampleproject-rs sample
+× No solution found when resolving tool dependencies:
+╰─▶ Because only sampleproject-rs==0.0.1 is available and
+    sampleproject-rs==0.0.1 has no wheels with a matching platform tag
+    (e.g., `macosx_14_0_arm64`), we can conclude that all versions of
+    sampleproject-rs cannot be used.</code></pre>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">Pythonからimportするために、PyO3</h3>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">src/lib.rs</span></code></span></div>
+<pre><code class="rust" data-noescape="" data-trim="">use pyo3::prelude::*;
+
+#[pyfunction]
+fn add_one(number: i32) -&gt; i32 {
+    number + 1
+}
+
+#[pymodule]
+mod sample {
+    use super::*;
+
+    #[pymodule]
+    mod simple {
+        #[pymodule_export]
+        use super::add_one;
+    }
+}</code></pre>
+</div>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">PyCon JP 2026より <strong>Rust core</strong> 化</h3>
+<iframe allow="web-share" allowfullscreen="true" class="speakerdeck-iframe" data-ratio="1.7777777777777777" frameborder="0" src="https://speakerdeck.com/player/3290bcc244f1413b95de881166ee86f6" style="border: 0px; background: padding-box rgba(0, 0, 0, 0.1); margin: 0px; padding: 0px; border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 40px; width: 100%; height: auto; aspect-ratio: 560 / 315;" title="PyO3 で既存 Python 評価器を Rust core 化する ー wasm-bindgen でブラウザにも配るための設計"></iframe></section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">emi-reをRust core化</h3>
+<pre data-id="emi-rerust-core"><code class="txt" data-noescape="" data-trim="">.
+├── Cargo.toml  # workspace設定
+├── pyproject.toml  # bindings-pyを見てPythonパッケージにする（maturin）
+├── emire-core/  # Rust core
+│   ├── Cargo.toml
+│   └── src
+│       └── lib.rs
+└── bindings-py/  # emire-coreに依存 + PyO3</code></pre>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">2️⃣Rustの気づき</h2>
+<ol class="upperalpha simple">
+<li><p>文字列</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">?</span></code> 演算子</p></li>
+</ol>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">🅰️markdownからJSON抜き出しのシグネチャ</h2>
+<pre data-id="id12"><code class="rust" data-noescape="" data-trim="">pub fn extract_json(markdown: &amp;str) -&gt; Option&lt;String&gt; { }
+
+pub fn extract_json(markdown: &amp;str) -&gt; Option&lt;&amp;str&gt; { }</code></pre>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">引数の型は <code class="docutils literal notranslate"><span class="pre">&amp;str</span></code></h3>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-text"><a class="reference external" href="https://doc.rust-jp.rs/book-ja/ch04-03-slices.html#%E5%BC%95%E6%95%B0%E3%81%A8%E3%81%97%E3%81%A6%E3%81%AE%E6%96%87%E5%AD%97%E5%88%97%E3%82%B9%E3%83%A9%E3%82%A4%E3%82%B9" rel="noreferrer" target="_blank">引数としての文字列スライス</a></span></div>
+<pre><code class="rust" data-noescape="" data-trim="">fn first_word(s: &amp;str) -&gt; &amp;str {</code></pre>
+</div>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-text">「APIをより一般的で有益なものにできる」</span></div>
+<pre><code class="rust" data-noescape="" data-trim="">let word1 = first_word(&amp;String::from("hello world"));  // Stringへの参照を渡す
+
+let word2 = first_word("hello world");   // 文字列リテラル（&amp;str）を渡す</code></pre>
+</div>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">返り値の <code class="docutils literal notranslate"><span class="pre">String</span></code> と <code class="docutils literal notranslate"><span class="pre">&amp;str</span></code> は何が違う？</h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">String</span></code>：新しい文字列を <strong>作って返す</strong></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&amp;str</span></code>：入力の <strong>部分文字列</strong> （参照して返す）</p></li>
+</ul>
+<pre data-id="string-str"><code class="rust" data-noescape="" data-trim="">pub fn extract_json(markdown: &amp;str) -&gt; Option&lt;&amp;str&gt; { }
+
+pub fn to_snake_case(camel_case_str: &amp;str) -&gt; String { }</code></pre>
+</section>
+<section>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="ja">Rustの文字列型多すぎ問題はミームになっている😇
+#Rust何もわからない https://t.co/kHY4rYqlYG</p>— yuki (@helloyuki_) <a href="https://x.com/helloyuki_/status/2110313741497831543?ref_src=twsrc%5Etfw">October 14, 2026</a></blockquote>
+<script async="" charset="utf-8" src="https://platform.x.com/widgets.js"></script></section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">🅱️ <code class="docutils literal notranslate"><span class="pre">?</span></code> 演算子</h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Option</span></code> （や <code class="docutils literal notranslate"><span class="pre">Result</span></code>）型と一緒に使う</p></li>
+</ul>
+<pre data-id="id13"><code class="rust" data-noescape="" data-trim="">pub fn extract_json(markdown: &amp;str) -&gt; Option&lt;&amp;str&gt; {
+    let re = Regex::new(r"(?s)```json\s*(.*?)\s*```").unwrap();
+    let captures = re.captures(markdown)?;
+    Some(captures.get(1)?.as_str())
+}</code></pre>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">ハテナがつかえる場所（<a class="reference external" href="https://doc.rust-jp.rs/book-ja/ch09-02-recoverable-errors-with-result.html#%E6%BC%94%E7%AE%97%E5%AD%90%E3%81%8C%E4%BD%BF%E7%94%A8%E3%81%A7%E3%81%8D%E3%82%8B%E5%A0%B4%E6%89%80" rel="noreferrer" target="_blank">?演算子が使用できる場所</a>）</h3>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">Option</span></code> を返す関数の中でのみ、<code class="docutils literal notranslate"><span class="pre">Option</span></code> に <code class="docutils literal notranslate"><span class="pre">?</span></code> を使用することができます。</p>
+</div></blockquote>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;"><strong>早期リターン</strong> ！</h3>
+<blockquote>
+<div><p>もしその値が <code class="docutils literal notranslate"><span class="pre">None</span></code> ならば、その時点で <code class="docutils literal notranslate"><span class="pre">None</span></code> が関数から早期リターンされます。もしその値が <code class="docutils literal notranslate"><span class="pre">Some</span></code> ならば、 <code class="docutils literal notranslate"><span class="pre">Some</span></code> の内側の値がその式の結果の値となり、関数は継続します。</p>
+</div></blockquote>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">3️⃣コーディングエージェントの使い方</h2>
+<ul class="simple">
+<li><p>エミリーさん「大和撫子になりたい」</p></li>
+<li><p>私「Rustが書けるようになりたい」</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;"><strong>研鑽</strong> に全振り</h3>
+<ul class="simple">
+<li><p>コーディングエージェントがRustに書き換えては、今回のプロデュースの意味がない</p></li>
+<li><p>コーディングエージェントは学習のサポートに使いました</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">お願いしたこと</h3>
+<ul class="simple">
+<li><p>公式ドキュメントを元に、Rust置き換えの <strong>教材</strong> 作成</p></li>
+<li><p>ピンポイントで写経し、面倒な実装は依頼（環境ごとのビルド）</p></li>
+</ul>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">まとめ🌯アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話</h2>
+<ul class="simple">
+<li><p>技術的なトピックに趣味を絡めて接点を作り楽しんでいる</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">技術的なツイン主演公演</h3>
+<ul class="simple">
+<li><p>emi-re × maturin</p></li>
+<li><p>Rust core化を適用</p></li>
+<li><p>Rustの学び：文字列の型、 <code class="docutils literal notranslate"><span class="pre">?</span></code> 演算子</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">聞きに来てくれてありがとう</h3>
+<ul class="simple">
+<li><p>TechTAMA、満喫してください！</p></li>
+<li><p>ミリオンライブ！もよろしくお願いします</p></li>
+</ul>
+</section>
+</section>
+
+        </div>
+    </div>
+    
+    <script src="../_static/revealjs/dist/reveal.js"></script>
+    
+    
+      <script src="../_static/revealjs/plugin/highlight/highlight.js"></script>
+      <script src="../_static/revealjs/plugin/notes/notes.js"></script>
+      <script src="../_static/revealjs/plugin/copycode/copycode.js"></script>
+      
+    
+    <script>
+        var revealjsConfig = new Object();
+        Object.assign(revealjsConfig, {"controls": true, "progress": true, "history": true, "center": true, "transition": "none", "slideNumber": "c/t", "scrollActivationWidth": null});
+        
+        
+        
+          revealjsConfig.plugins = [
+            RevealHighlight,RevealNotes,CopyCode,
+          ];
+        
+        // More info https://github.com/hakimel/reveal.js#configuration
+        Reveal.initialize(revealjsConfig);
+    </script>
+
+  </body>
+</html>

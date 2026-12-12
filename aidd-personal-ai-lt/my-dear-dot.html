@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>私にはOpenAIのdotsがいいみたい</title>
+    <link rel="stylesheet" type="text/css" href="../_static/revealjs/dist/reveal.css?v=d4488b42" />
+    <link rel="stylesheet" href="../_static/revealjs/dist/theme/black.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/revealjs/plugin/highlight/zenburn.css?v=83d5745d" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/common.css?v=e74015e6" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/experimental/ogp-card.css?v=bccb2b47" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-revealjs/css/footnotes.css?v=c46a0db2" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-new-tab-link.css?v=d87cb1ac" />
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ftnext">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ftnext.github.io/2026-slides/aidd-personal-ai-lt/my-dear-dot.html">
+    <meta property="og:title" content="私にはOpenAIのdotsがいいみたい 〜技術的な興味深掘りの相棒として〜">
+    <meta property="og:description" content="秘書・パーソナルエージェント活用事例LT会">
+    <meta property="og:image" content="https://ftnext.github.io/2026-slides/_static/ogps/aidd-personal-ai-lt.png">
+
+  </head><body>
+    <div class="reveal">
+        <div class="slides" role="main">
+            <section>
+<section>
+<h1 style="word-break: keep-all; overflow-wrap: break-word;">私にはOpenAIのdotsがいいみたい</h1>
+<p>〜技術的な興味深掘りの相棒として〜</p>
+<dl class="field-list simple">
+<dt class="field-odd">Event<span class="colon">:</span></dt>
+<dd class="field-odd"><p>秘書・パーソナルエージェント活用事例LT会</p>
+</dd>
+<dt class="field-even">Presented<span class="colon">:</span></dt>
+<dd class="field-even"><p>2026/12/04 nikkie</p>
+</dd>
+</dl>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">こんにちは！「にっきー」といいます</h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://nikkie-ftnext.hatenablog.com/entry/announcement-one-of-codex-ambassadors-tokyo" rel="noreferrer" target="_blank">Codex Ambassador (Tokyo)</a> （<a class="reference external" href="https://x.com/nukonuko/status/2128404164019720363" rel="noreferrer" target="_blank">12/7(月)イベント</a> よろしくね🐈）</p></li>
+<li><p>機械学習エンジニア・Pythonをよく書きます</p></li>
+</ul>
+<img alt="../_images/uzabase-white-logo.png" src="../_images/uzabase-white-logo.png"/>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">ChatGPT <strong>Plus以上</strong> の方？🙋</h2>
+<ul class="simple">
+<li><p>Plus: 月3000円プラン</p></li>
+<li><p><a class="reference external" href="https://chatgpt.com/ja-JP/plans/plus/" rel="noreferrer" target="_blank">https://chatgpt.com/ja-JP/plans/plus/</a></p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">dotsを試しましょう！！</h3>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="en">Dots to Plus when???? When EU????
+
+Today!
+
+Dots are now rolling out to all Plus, Pro, Business, and Enterprise users, including in the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein.
+
+https://t.co/JcRt5SzilJ https://t.co/O6atIXZIne</p>— ChatGPT (@ChatGPT) <a href="https://x.com/ChatGPT/status/2128138256768528505?ref_src=twsrc%5Etfw">December 2, 2026</a></blockquote>
+<script async="" charset="utf-8" src="https://platform.x.com/widgets.js"></script></section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;"><a class="reference external" href="https://learn.chatgpt.com/ja-JP/docs/dots/getting-started" rel="noreferrer" target="_blank">dot の始め方</a></h2>
+<ul class="simple">
+<li><p>「<em>dot に使ってほしいアプリのプラグインを接続</em>」</p></li>
+<li><p>DevDay 2026直後、よく分からないまま <a class="reference external" href="https://chatgpt.com/plugins/gmail" rel="noreferrer" target="_blank">Gmail</a> や <a class="reference external" href="https://chatgpt.com/plugins/google-drive" rel="noreferrer" target="_blank">Google Drive</a> ・ <a class="reference external" href="https://chatgpt.com/plugins/google-calendar" rel="noreferrer" target="_blank">Google Calendar</a> を接続</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">dots、やるじゃん（助けられた事例）</h3>
+<ul class="simple">
+<li><p>10月の <a class="reference external" href="https://posfie.com/@ftnext/p/GKCzPmn" rel="noreferrer" target="_blank">Codex Community Meetup – Tokyo</a></p></li>
+<li><p>スライド確認を依頼されたが失念していたところ、私のdot「代わりに確認しておきました。何ページ目に誤植がありますよ」</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">公式動画「ChatGPT dots を解説！」</h3>
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/Y5P9y5kR0Sc?si=JIFFZc4e7bBIjWbB" title="YouTube video player" width="560"></iframe></section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">おすすめ：外見をペットから設定</h3>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-lang="ja"><p dir="ltr" lang="ja">dotを担当アイドルの見た目にしている私からすると、
+ウィジェットにできるの、最高です！！！！
+（hatch-petしていたらdotにもできたんですよ） https://t.co/sVhD74bwHB</p>— nikkie(にっきー) / にっP (@ftnext) <a href="https://x.com/ftnext/status/2111274313206878391?ref_src=twsrc%5Etfw">October 17, 2026</a></blockquote></section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">1️⃣技術的な質問を重ねる日々</h2>
+<ul class="simple">
+<li><p>普段ChatGPT（ChatやWork <a class="footnote-reference brackets" href="#chatgpt-work-github" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>）にしている質問を、代わりにdotに送り始める</p></li>
+<li><p>私の技術的な興味（<em>好み</em>）を <a class="reference external" href="https://learn.chatgpt.com/ja-JP/docs/dots/tasks-and-memory#%E6%B0%B8%E7%B6%9A%E3%83%A1%E3%83%A2%E3%83%AA" rel="noreferrer" target="_blank">メモリ</a> に保存させようという狙い</p></li>
+</ul>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="chatgpt-work-github" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id6" role="doc-backlink">1</a><span class="fn-bracket">]</span></span>
+<p>WorkはGitHubのURLを指定するとcloneしてソースコードを見てくれるようです</p>
+</aside>
+</aside>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;"><strong>PDF</strong> を作らせよう！</h3>
+<ul class="simple">
+<li><p>チャットだとdotからの回答が読みづらい。また、流れていく</p></li>
+<li><p>PDFで作らせてみたところ、私にはいい感じだった（後述の <em>スペース</em>）</p></li>
+<li><p>全部読んでません。 <strong>拾い読み</strong> しています</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">勉強会予習資料</h3>
+<blockquote>
+<div><div class="line-block">
+<div class="line">1ページ目は、移動中にスマホで3分で読める早見表にしてください。</div>
+<div class="line">2ページ目以降は、興味があるところだけ拾い読みします。</div>
+<div class="line">公式の講演概要と登壇者本人の公開資料を優先してください。</div>
+</div>
+</div></blockquote>
+<p>全文 <a class="reference external" href="https://gist.github.com/ftnext/54bd6404d363763df145a1b6160502d1" rel="noreferrer" target="_blank">https://gist.github.com/ftnext/54bd6404d363763df145a1b6160502d1</a></p>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">dotに作ってもらった予習PDF</h3>
+<img alt="../_images/dot-pdfs.png" src="../_images/dot-pdfs.png"/>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">ChatGPT Space</h3>
+<ul class="simple">
+<li><p>「<em>ChatGPT 内のページ、アップロードしたファイル、その他の成果物をまとめて管理する場所</em>」（<a class="reference external" href="https://help.openai.com/ja-jp/articles/20001549-getting-started-with-space-in-chatgpt" rel="noreferrer" target="_blank">ChatGPT Space 入門</a>） <a class="footnote-reference brackets" href="#openai-help-than-docs-tips" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></li>
+<li><p>スペース：コンテンツをまとめる地</p></li>
+<li><p><em>ページ</em> はコンテンツの一種。Notionをイメージください <a class="footnote-reference brackets" href="#page-dot-mention" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></li>
+</ul>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="page-dot-mention" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id9" role="doc-backlink">2</a><span class="fn-bracket">]</span></span>
+<p>ページからあなたのdot（やChatGPT）をメンションもできます</p>
+</aside>
+<aside class="footnote brackets" id="openai-help-than-docs-tips" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id8" role="doc-backlink">3</a><span class="fn-bracket">]</span></span>
+<p>ヘルプページの方がドキュメントより情報量多い感覚です</p>
+</aside>
+</aside>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">2️⃣メルマガ積ん読問題</h2>
+<ul class="simple">
+<li><p>毎週届くPython関連メルマガ</p></li>
+<li><p>しかし読み切れない（ためがち...）</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">dotに要約してもらおう！</h3>
+<img alt="../_images/dot-summary.png" src="../_images/dot-summary.png"/>
+<p>さらに、ナレッジベースのCosenseを耕してもらおう</p>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">dotsが扱えるマシン</h3>
+<ol class="arabic simple">
+<li><p>dotsは専用のマシン（ブラウザ）を持つ</p></li>
+<li><p><strong>ローカルPC</strong> （例：このMac）もdotsに渡せる</p></li>
+<li><p>Codex cloud <em>environment</em></p></li>
+</ol>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">ローカルPCの設定例</h3>
+<ul class="simple">
+<li><p>メルマガから記事のURLを <a class="reference external" href="https://github.com/microsoft/markitdown" rel="noreferrer" target="_blank">markitdown</a> でテキスト化 <a class="footnote-reference brackets" href="#markitdown-fail-over" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a></p></li>
+<li><p>CerebrasがサーブするQwen 3.8 27Bの <a class="reference external" href="https://inference-docs.cerebras.ai/api-reference/chat-completions" rel="noreferrer" target="_blank">Chat Completions API</a> を叩いて要約（<a class="reference external" href="https://github.com/simonw/LLM" rel="noreferrer" target="_blank">simonw/llm</a>）</p></li>
+</ul>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="markitdown-fail-over" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id13" role="doc-backlink">4</a><span class="fn-bracket">]</span></span>
+<p>markitdownでエラーのときは、dotが自身のブラウザを使っています</p>
+</aside>
+</aside>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">Cosense読み書き <strong>environment</strong></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://learn.chatgpt.com/ja-JP/docs/environments/cloud-environments" rel="noreferrer" target="_blank">Codex cloudのenvironment</a> を作成 <a class="footnote-reference brackets" href="#codex-environment-blog" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a></p></li>
+<li><p><a class="reference external" href="https://github.com/helpfeel/cosense-cli" rel="noreferrer" target="_blank">Cosense CLI</a> をセットアップ</p></li>
+<li><p>dotにはCosenseへの読み書きではこのenvironmentを使うように指示</p></li>
+</ul>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="codex-environment-blog" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id14" role="doc-backlink">5</a><span class="fn-bracket">]</span></span>
+<p>拙ブログ <a class="reference external" href="https://nikkie-ftnext.hatenablog.com/entry/openai-devday-2026-codex-cloud-publish-example-cosense-cli" rel="noreferrer" target="_blank">dotに渡すべく、Cosense CLIが入ったCodex cloud環境を作る</a> <a class="footnote-reference brackets" href="#codex-cloud-env-update" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a></p>
+</aside>
+<aside class="footnote brackets" id="codex-cloud-env-update" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id15" role="doc-backlink">6</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://x.com/ftnext/status/2120311491182440555" rel="noreferrer" target="_blank">GitHubリポジトリに紐付けないデフォルトの環境にも対応しました</a></p>
+</aside>
+</aside>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">dotがメルマガ記事を <strong>自動要約</strong></h3>
+<ul class="simple">
+<li><p>Gmailへのメルマガ到着がトリガー</p></li>
+<li><p>ローカルPC（このMac）でメルマガ掲載記事を要約</p></li>
+<li><p>要約結果をCosenseに保存（Cosenseにあるページには追記）</p></li>
+</ul>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">まとめ：技術的な興味深掘りの相棒、dots</h2>
+<ul class="simple">
+<li><p>技術的な質問から始め、 <strong>好み</strong> を覚えさせた。いい感じのサジェスト</p></li>
+<li><p>勉強会予習 <strong>PDF</strong> （自動で作ってくれるととても嬉しいね）</p></li>
+<li><p><strong>environment</strong> を設定（ナレッジベースを耕してもらう）</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">DevDayの発表が <strong>繋がって</strong> います！</h3>
+<ul class="simple">
+<li><p>dots</p></li>
+<li><p>ChatGPT Space（dotがPDFを作成・整理、ページにコメントしてdotで調査）</p></li>
+<li><p>Codex cloud environment</p></li>
+</ul>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">ご清聴ありがとうございました！</h3>
+<p><em>dotsに目標を与えて始めましょう</em> （<a class="reference external" href="https://learn.chatgpt.com/ja-JP/docs/dots/getting-started" rel="noreferrer" target="_blank">dot の始め方</a> より）</p>
+</section>
+</section>
+<section>
+<section>
+<h2 style="word-break: keep-all; overflow-wrap: break-word;">完全版：お前、誰よ</h2>
+<ul class="simple">
+<li><p>nikkie（にっきー）・<a class="reference external" href="https://nikkie-ftnext.hatenablog.com/entry/announcement-one-of-codex-ambassadors-tokyo" rel="noreferrer" target="_blank">Codex Ambassador (Tokyo)</a>・<a class="reference external" href="https://x.com/ftnext/status/2069459222040105357" rel="noreferrer" target="_blank">Devin Ambassador</a></p></li>
+<li><p>機械学習エンジニア <a class="footnote-reference brackets" href="#uzabase-message" id="id20" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a> ・<a class="reference external" href="https://www.uzabase.com/jp/info/20250901/" rel="noreferrer" target="_blank">Speeda AI Agent</a> 開発（<a class="reference external" href="https://jp.ub-speeda.com/news/20260319/" rel="noreferrer" target="_blank">A2A</a>・<a class="reference external" href="https://jp.ub-speeda.com/news/20260701/" rel="noreferrer" target="_blank">MCP</a>・<a class="reference external" href="https://jp.ub-speeda.com/news/20260910/" rel="noreferrer" target="_blank">Slackbot</a> 提供）</p></li>
+</ul>
+<img alt="../_images/uzabase-white-logo.png" src="../_images/uzabase-white-logo.png"/>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="uzabase-message" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id20" role="doc-backlink">7</a><span class="fn-bracket">]</span></span>
+<p>お詫び申し上げます。<a class="reference external" href="https://corp.newspicks.com/info/20261009" rel="noreferrer" target="_blank">【第二報】NewsPicksのお客様の個人情報漏洩の可能性に関するお詫びとお知らせ</a></p>
+</aside>
+</aside>
+</section>
+<section>
+<h3 style="word-break: keep-all; overflow-wrap: break-word;">パーソナルAI</h3>
+<ul class="simple">
+<li><p>dots（発表したとおり）</p></li>
+<li><p>Museも触っています（例：映画館調べる）</p></li>
+<li><p>Devin Bots（OSSメンテナサポート） <a class="footnote-reference brackets" href="#devin-bots-blog" id="id21" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a></p></li>
+</ul>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="devin-bots-blog" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a href="#id21" role="doc-backlink">8</a><span class="fn-bracket">]</span></span>
+<p>拙ブログ <a class="reference external" href="https://nikkie-ftnext.hatenablog.com/entry/devin-bots-first-impression-awesome-speech-recognition-comaintainer" rel="noreferrer" target="_blank">Devin Bots、手が回ってないOSSメンテナの私にめっちゃawesomeじゃん！！</a></p>
+</aside>
+</aside>
+</section>
+</section>
+
+        </div>
+    </div>
+    
+    <script src="../_static/revealjs/dist/reveal.js"></script>
+    
+    
+      <script src="../_static/revealjs/plugin/highlight/highlight.js"></script>
+      <script src="../_static/revealjs/plugin/notes/notes.js"></script>
+      <script src="../_static/revealjs/plugin/copycode/copycode.js"></script>
+      
+    
+    <script>
+        var revealjsConfig = new Object();
+        Object.assign(revealjsConfig, {"controls": true, "progress": true, "history": true, "center": true, "transition": "none", "slideNumber": "c/t", "scrollActivationWidth": null});
+        
+        
+        
+          revealjsConfig.plugins = [
+            RevealHighlight,RevealNotes,CopyCode,
+          ];
+        
+        // More info https://github.com/hakimel/reveal.js#configuration
+        Reveal.initialize(revealjsConfig);
+    </script>
+
+  </body>
+</html>
