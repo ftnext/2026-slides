@@ -1,3 +1,9 @@
+:ogp_title: orjsonがピンチ！☄️
+:ogp_event_name: pycon-mini-tokyo
+:ogp_slide_name: orjson
+:ogp_description: PyCon mini Tokyo with PythonAsia conference LT
+:ogp_image_name: pycon-mini-tokyo
+
 ============================================================
 orjsonがピンチ！☄️
 ============================================================
