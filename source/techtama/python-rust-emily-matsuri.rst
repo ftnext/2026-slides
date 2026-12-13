@@ -21,25 +21,21 @@
 * nikkieはアイドルマスター **ミリオンライブ！** を主軸にプロデューサー業に勤しんでいます
 * ブランド＝プログラミング言語みたいなもの（雑）
 
-ミリオンライブ！
+ミリオンライブ！ [#idolmaster-official-brands]_
 ------------------------------------------------------------
 
-.. https://idolmaster-official.jp/about
+* 2013年GREEでスタート「*笑って、悩んで、女の子たちは、もっと輝く*」（765プロの *妹* 39人）
+* 2017年〜 `シアターデイズ <https://millionlive-theaterdays.idolmaster-official.jp/>`__ （通称：ミリシタ。音ゲー）「劇場での日々」
+* 11周年ライブから *主演公演* として展開中
 
-* 2013年GREEでスタート「*笑って、悩んで、女の子たちは、もっと輝く*」
-* 2017年〜 シアターデイズ（通称：ミリシタ。音ゲー）「劇場での日々」
-* 主演公演を展開中
+.. [#idolmaster-official-brands] https://idolmaster-official.jp/about
 
-作業用BGMにいかがでしょう？
+作業用BGMにいかがでしょう？（ミリシタ9.5周年記念）
 ------------------------------------------------------------
 
 .. raw:: html
 
     <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/UfF610FGdDk?si=cXgiJNEN9AHlTnnD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-.. TODO このスライドみたいにサブリミナル
-    音ゲー9.5周年
-    アイグラ まつりさん（アーケードモード）
 
 担当：エミリー スチュアートさん
 ============================================================
@@ -61,10 +57,8 @@
 捧げたPythonパッケージemi-re
 ------------------------------------------------------------
 
-.. https://nikkie-ftnext.hatenablog.com/entry/happy-birthday-emily-chang-2025-publish-emire-0.1.0
-
 * https://pypi.org/project/emi-re/
-* これまでに出会った印象深い **正規表現** を集めたPythonライブラリ
+* `これまで出会った正規表現を集めたPythonライブラリ emi-re 0.1.0 を公開しました！ <https://nikkie-ftnext.hatenablog.com/entry/happy-birthday-emily-chang-2025-publish-emire-0.1.0>`__
 * エミリーさんの **帳面** をリスペクト
 
 例：markdownからJSONを抜き出し
@@ -80,51 +74,90 @@
     ... ```''')
     '{\n  "foo": "bar"\n}'
 
-2026年9月 **主演公演**
-------------------------------------------------------------
+.. revealjs-break::
+    :notitle:
+
+.. raw:: html
+
+    <blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true"><p lang="ja" dir="ltr">＼ミリオン14th発表生配信中！／
+
+    14thLIVEのツイン主演
+    DAY1：徳川まつり／エミリー スチュアート
+    DAY2：馬場このみ／百瀬莉緒
+
+    14thLIVEロゴと公演名も初公開！
+    ━━━━
+    DAY1 〜夢咲くワンダーミラージュ〜
+
+    DAY2 Blooming Sign
+    ━━━━
+
+    ✧配信ページ
+    https://t.co/6qA2zo9Cyo
+
+    #ミリオン14th https://t.co/1QEGZtjmxC</p>&mdash; アイドルマスター ミリオンライブ！【公式】 (@imasml_765PRO) <a href="https://x.com/imasml_765PRO/status/2065741607010459974?ref_src=twsrc%5Etfw">June 13, 2026</a></blockquote>
+    <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 
 .. https://idolmaster-official.jp/live_event/million14th/information/
 
-* 織々の花だより
+.. revealjs-break::
+    :notitle:
 
-徳川まつりさんと **ツイン** 主演公演
-============================================================
+.. raw:: html
 
-* 夢咲くワンダーミラージュ
-* わんだほー！まつり姫の☆プリンセスフェスタなのです♪
+    <blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true"><p lang="ja" dir="ltr">【#ミリオン14th_day1】
 
-.. レポート https://www.famitsu.com/article/202609/88672
+    ／
+    DAY1 夢咲くワンダーミラージュ
+    いよいよ開演✨
+    ＼
+    　
+    ✦主演
+    徳川まつり・エミリー スチュアート
+    　　　　　　　　　　　　　　　
+    🔻YouTube
+    https://t.co/LX52gVj7QH
+
+    🔻ASOBI STAGE(無料)
+    https://t.co/oPspAQMMyX
+
+    🔻配信チケット
+    https://t.co/3cGCYF4JKX https://t.co/aEX3TU2giz</p>&mdash; アイドルマスター ミリオンライブ！【公式】 (@imasml_765PRO) <a href="https://x.com/imasml_765PRO/status/2101228456772321725?ref_src=twsrc%5Etfw">September 19, 2026</a></blockquote>
 
 .. revealjs-break::
     :notitle:
-    
+
 .. raw:: html
 
     <iframe width="800" height="480" src="https://ftnext.github.io/2026-slides/engineers-anime/princess-matsuri-san.html#/2/1"
         title="徳川まつりさん"></iframe>
 
-.. 9周年センター
+挨拶は「はいほー！」
 
-2人はユニット活動実績あり
+2人はユニット活動実績あり [#but-14th]_
 ------------------------------------------------------------
 
 .. raw:: html
 
     <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/K8VduNfgB1Y?si=jOnrfxr1DJV0fs9N" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
+.. [#but-14th] 14thはこのユニットの主演公演ではなく、エミリーさんの主演公演とまつりさんの主演公演でした
+
 maturin
-------------------------------------------------------------
+============================================================
 
 * Rustで書いたプログラムをPythonパッケージにできる（ビルドバックエンドの1つ）
-* 徳川まつりさんは（ある1人から） *まつりん* と呼ばれています
+* 徳川まつりさんは（`あるアイドル <https://millionlive-theaterdays.idolmaster-official.jp/idol/umi/>`__ から） *まつりん* と呼ばれています
 
-**私のパッケージもツイン主演公演！**
-------------------------------------------------------------
+**私のパッケージもツイン主演公演！** [#famitsu-14th-day1-report]_
+----------------------------------------------------------------------
 
 * emi-re（エミリー）をRustで書き直し
 * maturin（まつりん）でPythonパッケージ化
 
 ※こことりわけ怪文書です
+
+.. [#famitsu-14th-day1-report] レポート https://www.famitsu.com/article/202609/88672
 
 目次：アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話
 ====================================================================================================
@@ -139,7 +172,7 @@ maturin
 * maturin（IMO：徳川まつりさん）
 * PyO3（後ほど登場）
 
-バイナリはPythonパッケージにできる
+RustでHello World
 ------------------------------------------------------------
 
 .. code-block:: rust
@@ -148,6 +181,14 @@ maturin
     fn main() {
         println!("Call your main application code here");
     }
+
+.. code-block:: console
+
+    % cargo run -q
+    Call your main application code here
+
+バイナリはPythonパッケージにできる
+------------------------------------------------------------
 
 .. code-block:: toml
     :caption: :file:`pyproject.toml`
@@ -166,14 +207,21 @@ maturin
 
 .. code-block:: console
 
-    % uvx --from sampleproject-rs sample
-    × No solution found when resolving tool dependencies:
-    ╰─▶ Because only sampleproject-rs==0.0.1 is available and
-        sampleproject-rs==0.0.1 has no wheels with a matching platform tag
-        (e.g., `macosx_14_0_arm64`), we can conclude that all versions of
-        sampleproject-rs cannot be used.
+    % uvx --from 'sampleproject-rs==0.0.1' sample
+    error: No solution found when resolving tool dependencies
+      cause: Because sampleproject-rs==0.0.1 has no wheels with a matching platform tag (e.g., `macosx_26_0_arm64`) and you
+             require sampleproject-rs==0.0.1, we can conclude that your requirements are unsatisfiable.
 
-Pythonからimportするために、PyO3
+Pythonからimportしたい！
+------------------------------------------------------------
+
+.. code-block:: console
+
+    % uv run --with 'sampleproject-rs==0.2.0' \
+        python -c "from sample import simple; print(simple.add_one(1))"
+    2
+
+PyO3
 ------------------------------------------------------------
 
 .. code-block:: rust
@@ -218,6 +266,13 @@ emi-reをRust core化
     │       └── lib.rs
     └── bindings-py/  # emire-coreに依存 + PyO3
 
+転換：まつり姫は9周年センター🏃‍♂️
+------------------------------------------------------------
+
+.. raw:: html
+
+    <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ClFlJcOY8jE?si=802NIUihLAz3SzMT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 2️⃣Rustの気づき
 ============================================================
 
@@ -227,11 +282,26 @@ B. ``?`` 演算子
 🅰️markdownからJSON抜き出しのシグネチャ
 ============================================================
 
-.. code-block:: rust
+.. code-block:: python
+    :caption: Pythonは ``str`` のみ [#emire-extract-json-0-2-0]_
 
-    pub fn extract_json(markdown: &str) -> Option<String> { }
+    def extract_json(markdown: str) -> str:
 
-    pub fn extract_json(markdown: &str) -> Option<&str> { }
+.. [#emire-extract-json-0-2-0] https://github.com/ftnext/emi-re/blob/0.2.0/src/emire/extract.py#L4
+
+Rustの文字列の型
+------------------------------------------------------------
+
+    Rustには文字列を扱う型が2つあります。 ``String`` と ``&str`` です。
+
+`文字列 (Rust By Example 日本語版) <https://doc.rust-jp.rs/rust-by-example-ja/std/str.html>`__
+
+Rust By Exampleでの説明（承前）🏃‍♂️
+------------------------------------------------------------
+
+    ``String`` は有効なUTF-8の配列であることを保証されたバイトのベクタ(``Vec<u8>``)として保持されます。
+
+    ``&str`` は有効なUTF-8の配列のスライス(``&[u8]``)で、いつでも ``String`` に変換することができます。
 
 引数の型は ``&str``
 ------------------------------------------------------------
@@ -248,11 +318,20 @@ B. ``?`` 演算子
 
    let word2 = first_word("hello world");   // 文字列リテラル（&str）を渡す
 
-返り値の ``String`` と ``&str`` は何が違う？
+返り値の型はどっちなんだい？
 ------------------------------------------------------------
 
-* ``String``：新しい文字列を **作って返す**
+.. code-block:: rust
+
+    pub fn extract_json(markdown: &str) -> Option<&str> { }
+
+    pub fn extract_json(markdown: &str) -> Option<String> { }
+
+返り値の ``&str`` と ``String`` は何が違う？ [#difference-between-str-and-string-blog]_
+------------------------------------------------------------------------------------------------------------------------
+
 * ``&str``：入力の **部分文字列** （参照して返す）
+* ``String``：新しい文字列を **作って返す**
 
 .. code-block:: rust
 
@@ -260,7 +339,7 @@ B. ``?`` 演算子
 
     pub fn to_snake_case(camel_case_str: &str) -> String { }
 
-.. https://nikkie-ftnext.hatenablog.com/entry/which-choose-string-slice-or-string-in-rust-function-signature
+.. [#difference-between-str-and-string-blog] `Rustで文字列処理する関数のシグネチャには&strとStringどちらがいいか調べたメモ <https://nikkie-ftnext.hatenablog.com/entry/which-choose-string-slice-or-string-in-rust-function-signature>`__
 
 .. revealjs-break::
     :notitle:
@@ -269,7 +348,6 @@ B. ``?`` 演算子
 
     <blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true"><p lang="ja" dir="ltr">Rustの文字列型多すぎ問題はミームになっている😇
     #Rust何もわからない https://t.co/kHY4rYqlYG</p>&mdash; yuki (@helloyuki_) <a href="https://x.com/helloyuki_/status/2110313741497831543?ref_src=twsrc%5Etfw">October 14, 2026</a></blockquote>
-    <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 
 🅱️ ``?`` 演算子
 ============================================================
@@ -277,6 +355,7 @@ B. ``?`` 演算子
 * ``Option`` （や ``Result``）型と一緒に使う
 
 .. code-block:: rust
+    :emphasize-lines: 3-4
 
     pub fn extract_json(markdown: &str) -> Option<&str> {
         let re = Regex::new(r"(?s)```json\s*(.*?)\s*```").unwrap();
@@ -286,19 +365,32 @@ B. ``?`` 演算子
 
 .. _?演算子が使用できる場所: https://doc.rust-jp.rs/book-ja/ch09-02-recoverable-errors-with-result.html#%E6%BC%94%E7%AE%97%E5%AD%90%E3%81%8C%E4%BD%BF%E7%94%A8%E3%81%A7%E3%81%8D%E3%82%8B%E5%A0%B4%E6%89%80
 
-ハテナがつかえる場所（`?演算子が使用できる場所`_）
-------------------------------------------------------------
+ハテナがつかえる場所（`?演算子が使用できる場所`_） [#kokoro-kaeru-basho]_
+------------------------------------------------------------------------------------------------------------------------
 
     ``Option`` を返す関数の中でのみ、``Option`` に ``?`` を使用することができます。
 
-.. https://www.youtube.com/watch?v=9c644f1v3oo
+返り値にOption書かなくて怒られた
 
-**早期リターン** ！
+.. [#kokoro-kaeru-basho] MV `ココロがかえる場所 <https://www.youtube.com/watch?v=9c644f1v3oo>`__
+
+**早期リターン** ！ [#question-operator-early-return-blog]_
 ------------------------------------------------------------
 
     もしその値が ``None`` ならば、その時点で ``None`` が関数から早期リターンされます。もしその値が ``Some`` ならば、 ``Some`` の内側の値がその式の結果の値となり、関数は継続します。 
 
-.. https://nikkie-ftnext.hatenablog.com/entry/rust-result-why-question-operator-cause-e0277-error
+.. [#question-operator-early-return-blog] `Rustのmain関数の中でResultに?を使ったときに怒られるの、なんでだろう？（E0277） <https://nikkie-ftnext.hatenablog.com/entry/rust-result-why-question-operator-cause-e0277-error>`__
+
+転換：初代アーケード版みたいなモード🏃‍♂️
+------------------------------------------------------------
+
+.. raw:: html
+
+    <blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true"><p lang="ja" dir="ltr">「アイドルグランプリ」でアイドル「徳川まつり」が新たにプロデュース可能になりました！
+
+    じっくりアイドルと向き合うプロデュース体験と楽曲をどうぞお楽しみください♪
+    #ミリシタ
+    #アイグラ https://t.co/LGSBV0uaX1</p>&mdash; ミリオンライブ！ シアターデイズ【公式】 (@imasml_theater) <a href="https://x.com/imasml_theater/status/2108803464692158870?ref_src=twsrc%5Etfw">October 10, 2026</a></blockquote>
 
 3️⃣コーディングエージェントの使い方
 ============================================================
@@ -321,7 +413,7 @@ B. ``?`` 演算子
 まとめ🌯アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話
 ====================================================================================================
 
-* 技術的なトピックに趣味を絡めて接点を作り楽しんでいる
+技術的なトピックに趣味を **交差** させて楽しんでいる
 
 技術的なツイン主演公演
 ------------------------------------------------------------
@@ -334,4 +426,6 @@ B. ``?`` 演算子
 ------------------------------------------------------------
 
 * TechTAMA、満喫してください！
-* ミリオンライブ！もよろしくお願いします
+* ミリオンライブ！もよろしくお願いします [#techtama-imas-announcement]_
+
+.. [#techtama-imas-announcement] シャニは `来週ライブ <https://idolmaster-official.jp/live_event/REFRAC7IONS_Still_blue/>`__ 、ミリオンは `2月 <https://idolmaster-official.jp/live_event/deremilli_clashmatch/>`__ と `6月 <https://idolmaster-official.jp/live_event/million_theater10th/>`__ です
